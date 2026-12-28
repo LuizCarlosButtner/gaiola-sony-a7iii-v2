@@ -1,0 +1,5 @@
+Pasta reservada para fotos de avaliações dos compradores do anúncio do AliExpress.
+
+Como a página de avaliações carrega dinamicamente atrás de proteção anti-bot,
+as fotos das avaliações não foram baixadas automaticamente. Caso queira usá-las
+em revisões futuras do modelo, salve-as manualmente aqui (formato .jpg, .png ou .webp).

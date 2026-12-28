@@ -1,0 +1,998 @@
+{
+  "versoes": [
+    {
+      "identificador": "01_inteirica_com_furos",
+      "descricao": "Peça única inteiriça com furos M5, handle 3/8\"+ARRI, sapata fria e furo 1/4\" inferior",
+      "modo_inteirico": true,
+      "com_furos": true,
+      "tipo_junta": null,
+      "ferragens": "Apenas parafuso inferior 1/4\"-20",
+      "arquivo_blend": "modelos_blend/01_inteirica_com_furos.blend",
+      "tamanho_blend_kb": 814.7,
+      "pecas": [
+        {
+          "nome": "Gaiola_Inteirica",
+          "estanque": true,
+          "arestas_nao_manifold": 0,
+          "arestas_abertas": 0,
+          "vertices_soltos": 0,
+          "triangulos": 6566,
+          "volume_cm3": 150.28,
+          "dimensoes_mm": [
+            151.0,
+            60.0,
+            110.5
+          ]
+        }
+      ],
+      "stls": {
+        "gaiola_inteirica.stl": {
+          "triangulos": 6566,
+          "dimensoes_mm": [
+            151.0,
+            60.0,
+            110.5
+          ],
+          "tamanho_kb": 320.7
+        }
+      }
+    },
+    {
+      "identificador": "02_inteirica_sem_furos",
+      "descricao": "Peça única inteiriça limpa (sem furos de acessórios/sapata), mantendo apenas furo 1/4\" inferior",
+      "modo_inteirico": true,
+      "com_furos": false,
+      "tipo_junta": null,
+      "ferragens": "Apenas parafuso inferior 1/4\"-20",
+      "arquivo_blend": "modelos_blend/02_inteirica_sem_furos.blend",
+      "tamanho_blend_kb": 560.7,
+      "pecas": [
+        {
+          "nome": "Gaiola_Inteirica",
+          "estanque": true,
+          "arestas_nao_manifold": 0,
+          "arestas_abertas": 0,
+          "vertices_soltos": 0,
+          "triangulos": 1392,
+          "volume_cm3": 154.6,
+          "dimensoes_mm": [
+            151.0,
+            60.0,
+            105.0
+          ]
+        }
+      ],
+      "stls": {
+        "gaiola_inteirica.stl": {
+          "triangulos": 1392,
+          "dimensoes_mm": [
+            151.0,
+            60.0,
+            105.0
+          ],
+          "tamanho_kb": 68.1
+        }
+      }
+    },
+    {
+      "identificador": "03_modular_m4_rosca_direta_com_furos",
+      "descricao": "4 partes com parafusos M4 rosca direta no material + furos M5, handle e sapata fria",
+      "modo_inteirico": false,
+      "com_furos": true,
+      "tipo_junta": "m4_rosca_direta",
+      "ferragens": "8× parafuso Allen DIN 912 M4×20 mm",
+      "arquivo_blend": "modelos_blend/03_modular_m4_rosca_direta_com_furos.blend",
+      "tamanho_blend_kb": 1113.1,
+      "pecas": [
+        {
+          "nome": "Base_Inferior",
+          "estanque": true,
+          "arestas_nao_manifold": 0,
+          "arestas_abertas": 0,
+          "vertices_soltos": 0,
+          "triangulos": 2852,
+          "volume_cm3": 47.41,
+          "dimensoes_mm": [
+            151.0,
+            60.0,
+            12.5
+          ]
+        },
+        {
+          "nome": "Coluna_Esquerda_Portas",
+          "estanque": true,
+          "arestas_nao_manifold": 0,
+          "arestas_abertas": 0,
+          "vertices_soltos": 0,
+          "triangulos": 1580,
+          "volume_cm3": 25.73,
+          "dimensoes_mm": [
+            11.0,
+            42.0,
+            88.0
+          ]
+        },
+        {
+          "nome": "Coluna_Direita_Grip",
+          "estanque": true,
+          "arestas_nao_manifold": 0,
+          "arestas_abertas": 0,
+          "vertices_soltos": 0,
+          "triangulos": 1964,
+          "volume_cm3": 35.86,
+          "dimensoes_mm": [
+            11.0,
+            56.0,
+            88.0
+          ]
+        },
+        {
+          "nome": "Tampa_Superior",
+          "estanque": true,
+          "arestas_nao_manifold": 0,
+          "arestas_abertas": 0,
+          "vertices_soltos": 0,
+          "triangulos": 3838,
+          "volume_cm3": 37.71,
+          "dimensoes_mm": [
+            151.0,
+            47.0,
+            14.5
+          ]
+        }
+      ],
+      "stls": {
+        "base_inferior.stl": {
+          "triangulos": 2852,
+          "dimensoes_mm": [
+            151.0,
+            60.0,
+            12.5
+          ],
+          "tamanho_kb": 139.3
+        },
+        "coluna_esquerda_portas.stl": {
+          "triangulos": 1580,
+          "dimensoes_mm": [
+            88.0,
+            42.0,
+            11.0
+          ],
+          "tamanho_kb": 77.2
+        },
+        "coluna_direita_grip.stl": {
+          "triangulos": 1964,
+          "dimensoes_mm": [
+            88.0,
+            56.0,
+            11.0
+          ],
+          "tamanho_kb": 96.0
+        },
+        "tampa_superior.stl": {
+          "triangulos": 3838,
+          "dimensoes_mm": [
+            151.0,
+            47.0,
+            14.5
+          ],
+          "tamanho_kb": 187.5
+        },
+        "conjunto_montado_referencia.stl": {
+          "triangulos": 10234,
+          "dimensoes_mm": [
+            151.0,
+            60.0,
+            110.5
+          ],
+          "tamanho_kb": 499.8
+        }
+      }
+    },
+    {
+      "identificador": "04_modular_m4_rosca_direta_sem_furos",
+      "descricao": "4 partes limpas com parafusos M4 rosca direta no material + furo 1/4\" inferior",
+      "modo_inteirico": false,
+      "com_furos": false,
+      "tipo_junta": "m4_rosca_direta",
+      "ferragens": "8× parafuso Allen DIN 912 M4×20 mm",
+      "arquivo_blend": "modelos_blend/04_modular_m4_rosca_direta_sem_furos.blend",
+      "tamanho_blend_kb": 858.5,
+      "pecas": [
+        {
+          "nome": "Base_Inferior",
+          "estanque": true,
+          "arestas_nao_manifold": 0,
+          "arestas_abertas": 0,
+          "vertices_soltos": 0,
+          "triangulos": 1984,
+          "volume_cm3": 48.23,
+          "dimensoes_mm": [
+            151.0,
+            60.0,
+            12.5
+          ]
+        },
+        {
+          "nome": "Coluna_Esquerda_Portas",
+          "estanque": true,
+          "arestas_nao_manifold": 0,
+          "arestas_abertas": 0,
+          "vertices_soltos": 0,
+          "triangulos": 772,
+          "volume_cm3": 26.77,
+          "dimensoes_mm": [
+            11.0,
+            42.0,
+            88.0
+          ]
+        },
+        {
+          "nome": "Coluna_Direita_Grip",
+          "estanque": true,
+          "arestas_nao_manifold": 0,
+          "arestas_abertas": 0,
+          "vertices_soltos": 0,
+          "triangulos": 764,
+          "volume_cm3": 37.43,
+          "dimensoes_mm": [
+            11.0,
+            56.0,
+            88.0
+          ]
+        },
+        {
+          "nome": "Tampa_Superior",
+          "estanque": true,
+          "arestas_nao_manifold": 0,
+          "arestas_abertas": 0,
+          "vertices_soltos": 0,
+          "triangulos": 1516,
+          "volume_cm3": 38.6,
+          "dimensoes_mm": [
+            151.0,
+            47.0,
+            9.0
+          ]
+        }
+      ],
+      "stls": {
+        "base_inferior.stl": {
+          "triangulos": 1984,
+          "dimensoes_mm": [
+            151.0,
+            60.0,
+            12.5
+          ],
+          "tamanho_kb": 97.0
+        },
+        "coluna_esquerda_portas.stl": {
+          "triangulos": 772,
+          "dimensoes_mm": [
+            88.0,
+            42.0,
+            11.0
+          ],
+          "tamanho_kb": 37.8
+        },
+        "coluna_direita_grip.stl": {
+          "triangulos": 764,
+          "dimensoes_mm": [
+            88.0,
+            56.0,
+            11.0
+          ],
+          "tamanho_kb": 37.4
+        },
+        "tampa_superior.stl": {
+          "triangulos": 1516,
+          "dimensoes_mm": [
+            151.0,
+            47.0,
+            9.0
+          ],
+          "tamanho_kb": 74.1
+        },
+        "conjunto_montado_referencia.stl": {
+          "triangulos": 5036,
+          "dimensoes_mm": [
+            151.0,
+            60.0,
+            105.0
+          ],
+          "tamanho_kb": 246.0
+        }
+      }
+    },
+    {
+      "identificador": "05_modular_m4_porca_sextavada_com_furos",
+      "descricao": "4 partes com parafusos M4 + porcas sextavadas laterais + furos M5, handle e sapata fria",
+      "modo_inteirico": false,
+      "com_furos": true,
+      "tipo_junta": "m4_porca_sextavada",
+      "ferragens": "8× parafuso Allen DIN 912 M4×20 mm + 8× porca sextavada M4 DIN 934",
+      "arquivo_blend": "modelos_blend/05_modular_m4_porca_sextavada_com_furos.blend",
+      "tamanho_blend_kb": 1233.2,
+      "pecas": [
+        {
+          "nome": "Base_Inferior",
+          "estanque": true,
+          "arestas_nao_manifold": 0,
+          "arestas_abertas": 0,
+          "vertices_soltos": 0,
+          "triangulos": 2852,
+          "volume_cm3": 47.41,
+          "dimensoes_mm": [
+            151.0,
+            60.0,
+            12.5
+          ]
+        },
+        {
+          "nome": "Coluna_Esquerda_Portas",
+          "estanque": true,
+          "arestas_nao_manifold": 0,
+          "arestas_abertas": 0,
+          "vertices_soltos": 0,
+          "triangulos": 2188,
+          "volume_cm3": 24.49,
+          "dimensoes_mm": [
+            11.0,
+            42.0,
+            88.0
+          ]
+        },
+        {
+          "nome": "Coluna_Direita_Grip",
+          "estanque": true,
+          "arestas_nao_manifold": 0,
+          "arestas_abertas": 0,
+          "vertices_soltos": 0,
+          "triangulos": 2572,
+          "volume_cm3": 34.62,
+          "dimensoes_mm": [
+            11.0,
+            56.0,
+            88.0
+          ]
+        },
+        {
+          "nome": "Tampa_Superior",
+          "estanque": true,
+          "arestas_nao_manifold": 0,
+          "arestas_abertas": 0,
+          "vertices_soltos": 0,
+          "triangulos": 3838,
+          "volume_cm3": 37.71,
+          "dimensoes_mm": [
+            151.0,
+            47.0,
+            14.5
+          ]
+        }
+      ],
+      "stls": {
+        "base_inferior.stl": {
+          "triangulos": 2852,
+          "dimensoes_mm": [
+            151.0,
+            60.0,
+            12.5
+          ],
+          "tamanho_kb": 139.3
+        },
+        "coluna_esquerda_portas.stl": {
+          "triangulos": 2188,
+          "dimensoes_mm": [
+            88.0,
+            42.0,
+            11.0
+          ],
+          "tamanho_kb": 106.9
+        },
+        "coluna_direita_grip.stl": {
+          "triangulos": 2572,
+          "dimensoes_mm": [
+            88.0,
+            56.0,
+            11.0
+          ],
+          "tamanho_kb": 125.7
+        },
+        "tampa_superior.stl": {
+          "triangulos": 3838,
+          "dimensoes_mm": [
+            151.0,
+            47.0,
+            14.5
+          ],
+          "tamanho_kb": 187.5
+        },
+        "conjunto_montado_referencia.stl": {
+          "triangulos": 11450,
+          "dimensoes_mm": [
+            151.0,
+            60.0,
+            110.5
+          ],
+          "tamanho_kb": 559.2
+        }
+      }
+    },
+    {
+      "identificador": "06_modular_m4_porca_sextavada_sem_furos",
+      "descricao": "4 partes limpas com parafusos M4 + porcas sextavadas laterais + furo 1/4\" inferior",
+      "modo_inteirico": false,
+      "com_furos": false,
+      "tipo_junta": "m4_porca_sextavada",
+      "ferragens": "8× parafuso Allen DIN 912 M4×20 mm + 8× porca sextavada M4 DIN 934",
+      "arquivo_blend": "modelos_blend/06_modular_m4_porca_sextavada_sem_furos.blend",
+      "tamanho_blend_kb": 978.6,
+      "pecas": [
+        {
+          "nome": "Base_Inferior",
+          "estanque": true,
+          "arestas_nao_manifold": 0,
+          "arestas_abertas": 0,
+          "vertices_soltos": 0,
+          "triangulos": 1984,
+          "volume_cm3": 48.23,
+          "dimensoes_mm": [
+            151.0,
+            60.0,
+            12.5
+          ]
+        },
+        {
+          "nome": "Coluna_Esquerda_Portas",
+          "estanque": true,
+          "arestas_nao_manifold": 0,
+          "arestas_abertas": 0,
+          "vertices_soltos": 0,
+          "triangulos": 1380,
+          "volume_cm3": 25.53,
+          "dimensoes_mm": [
+            11.0,
+            42.0,
+            88.0
+          ]
+        },
+        {
+          "nome": "Coluna_Direita_Grip",
+          "estanque": true,
+          "arestas_nao_manifold": 0,
+          "arestas_abertas": 0,
+          "vertices_soltos": 0,
+          "triangulos": 1372,
+          "volume_cm3": 36.18,
+          "dimensoes_mm": [
+            11.0,
+            56.0,
+            88.0
+          ]
+        },
+        {
+          "nome": "Tampa_Superior",
+          "estanque": true,
+          "arestas_nao_manifold": 0,
+          "arestas_abertas": 0,
+          "vertices_soltos": 0,
+          "triangulos": 1516,
+          "volume_cm3": 38.6,
+          "dimensoes_mm": [
+            151.0,
+            47.0,
+            9.0
+          ]
+        }
+      ],
+      "stls": {
+        "base_inferior.stl": {
+          "triangulos": 1984,
+          "dimensoes_mm": [
+            151.0,
+            60.0,
+            12.5
+          ],
+          "tamanho_kb": 97.0
+        },
+        "coluna_esquerda_portas.stl": {
+          "triangulos": 1380,
+          "dimensoes_mm": [
+            88.0,
+            42.0,
+            11.0
+          ],
+          "tamanho_kb": 67.5
+        },
+        "coluna_direita_grip.stl": {
+          "triangulos": 1372,
+          "dimensoes_mm": [
+            88.0,
+            56.0,
+            11.0
+          ],
+          "tamanho_kb": 67.1
+        },
+        "tampa_superior.stl": {
+          "triangulos": 1516,
+          "dimensoes_mm": [
+            151.0,
+            47.0,
+            9.0
+          ],
+          "tamanho_kb": 74.1
+        },
+        "conjunto_montado_referencia.stl": {
+          "triangulos": 6252,
+          "dimensoes_mm": [
+            151.0,
+            60.0,
+            105.0
+          ],
+          "tamanho_kb": 305.4
+        }
+      }
+    },
+    {
+      "identificador": "07_modular_m3_rosca_direta_com_furos",
+      "descricao": "4 partes com parafusos M3 rosca direta no material + furos M5, handle e sapata fria",
+      "modo_inteirico": false,
+      "com_furos": true,
+      "tipo_junta": "m3_rosca_direta",
+      "ferragens": "8× parafuso Allen DIN 912 M3×20 mm",
+      "arquivo_blend": "modelos_blend/07_modular_m3_rosca_direta_com_furos.blend",
+      "tamanho_blend_kb": 1113.0,
+      "pecas": [
+        {
+          "nome": "Base_Inferior",
+          "estanque": true,
+          "arestas_nao_manifold": 0,
+          "arestas_abertas": 0,
+          "vertices_soltos": 0,
+          "triangulos": 2848,
+          "volume_cm3": 47.9,
+          "dimensoes_mm": [
+            151.0,
+            60.0,
+            12.5
+          ]
+        },
+        {
+          "nome": "Coluna_Esquerda_Portas",
+          "estanque": true,
+          "arestas_nao_manifold": 0,
+          "arestas_abertas": 0,
+          "vertices_soltos": 0,
+          "triangulos": 1580,
+          "volume_cm3": 25.99,
+          "dimensoes_mm": [
+            11.0,
+            42.0,
+            88.0
+          ]
+        },
+        {
+          "nome": "Coluna_Direita_Grip",
+          "estanque": true,
+          "arestas_nao_manifold": 0,
+          "arestas_abertas": 0,
+          "vertices_soltos": 0,
+          "triangulos": 1964,
+          "volume_cm3": 36.12,
+          "dimensoes_mm": [
+            11.0,
+            56.0,
+            88.0
+          ]
+        },
+        {
+          "nome": "Tampa_Superior",
+          "estanque": true,
+          "arestas_nao_manifold": 0,
+          "arestas_abertas": 0,
+          "vertices_soltos": 0,
+          "triangulos": 3838,
+          "volume_cm3": 38.17,
+          "dimensoes_mm": [
+            151.0,
+            47.0,
+            14.5
+          ]
+        }
+      ],
+      "stls": {
+        "base_inferior.stl": {
+          "triangulos": 2848,
+          "dimensoes_mm": [
+            151.0,
+            60.0,
+            12.5
+          ],
+          "tamanho_kb": 139.1
+        },
+        "coluna_esquerda_portas.stl": {
+          "triangulos": 1580,
+          "dimensoes_mm": [
+            88.0,
+            42.0,
+            11.0
+          ],
+          "tamanho_kb": 77.2
+        },
+        "coluna_direita_grip.stl": {
+          "triangulos": 1964,
+          "dimensoes_mm": [
+            88.0,
+            56.0,
+            11.0
+          ],
+          "tamanho_kb": 96.0
+        },
+        "tampa_superior.stl": {
+          "triangulos": 3838,
+          "dimensoes_mm": [
+            151.0,
+            47.0,
+            14.5
+          ],
+          "tamanho_kb": 187.5
+        },
+        "conjunto_montado_referencia.stl": {
+          "triangulos": 10230,
+          "dimensoes_mm": [
+            151.0,
+            60.0,
+            110.5
+          ],
+          "tamanho_kb": 499.6
+        }
+      }
+    },
+    {
+      "identificador": "08_modular_m3_rosca_direta_sem_furos",
+      "descricao": "4 partes limpas com parafusos M3 rosca direta no material + furo 1/4\" inferior",
+      "modo_inteirico": false,
+      "com_furos": false,
+      "tipo_junta": "m3_rosca_direta",
+      "ferragens": "8× parafuso Allen DIN 912 M3×20 mm",
+      "arquivo_blend": "modelos_blend/08_modular_m3_rosca_direta_sem_furos.blend",
+      "tamanho_blend_kb": 858.5,
+      "pecas": [
+        {
+          "nome": "Base_Inferior",
+          "estanque": true,
+          "arestas_nao_manifold": 0,
+          "arestas_abertas": 0,
+          "vertices_soltos": 0,
+          "triangulos": 1984,
+          "volume_cm3": 48.72,
+          "dimensoes_mm": [
+            151.0,
+            60.0,
+            12.5
+          ]
+        },
+        {
+          "nome": "Coluna_Esquerda_Portas",
+          "estanque": true,
+          "arestas_nao_manifold": 0,
+          "arestas_abertas": 0,
+          "vertices_soltos": 0,
+          "triangulos": 772,
+          "volume_cm3": 27.03,
+          "dimensoes_mm": [
+            11.0,
+            42.0,
+            88.0
+          ]
+        },
+        {
+          "nome": "Coluna_Direita_Grip",
+          "estanque": true,
+          "arestas_nao_manifold": 0,
+          "arestas_abertas": 0,
+          "vertices_soltos": 0,
+          "triangulos": 764,
+          "volume_cm3": 37.69,
+          "dimensoes_mm": [
+            11.0,
+            56.0,
+            88.0
+          ]
+        },
+        {
+          "nome": "Tampa_Superior",
+          "estanque": true,
+          "arestas_nao_manifold": 0,
+          "arestas_abertas": 0,
+          "vertices_soltos": 0,
+          "triangulos": 1516,
+          "volume_cm3": 39.07,
+          "dimensoes_mm": [
+            151.0,
+            47.0,
+            9.0
+          ]
+        }
+      ],
+      "stls": {
+        "base_inferior.stl": {
+          "triangulos": 1984,
+          "dimensoes_mm": [
+            151.0,
+            60.0,
+            12.5
+          ],
+          "tamanho_kb": 97.0
+        },
+        "coluna_esquerda_portas.stl": {
+          "triangulos": 772,
+          "dimensoes_mm": [
+            88.0,
+            42.0,
+            11.0
+          ],
+          "tamanho_kb": 37.8
+        },
+        "coluna_direita_grip.stl": {
+          "triangulos": 764,
+          "dimensoes_mm": [
+            88.0,
+            56.0,
+            11.0
+          ],
+          "tamanho_kb": 37.4
+        },
+        "tampa_superior.stl": {
+          "triangulos": 1516,
+          "dimensoes_mm": [
+            151.0,
+            47.0,
+            9.0
+          ],
+          "tamanho_kb": 74.1
+        },
+        "conjunto_montado_referencia.stl": {
+          "triangulos": 5036,
+          "dimensoes_mm": [
+            151.0,
+            60.0,
+            105.0
+          ],
+          "tamanho_kb": 246.0
+        }
+      }
+    },
+    {
+      "identificador": "09_modular_m3_porca_sextavada_com_furos",
+      "descricao": "4 partes com parafusos M3 + porcas sextavadas laterais + furos M5, handle e sapata fria",
+      "modo_inteirico": false,
+      "com_furos": true,
+      "tipo_junta": "m3_porca_sextavada",
+      "ferragens": "8× parafuso Allen DIN 912 M3×20 mm + 8× porca sextavada M3 DIN 934",
+      "arquivo_blend": "modelos_blend/09_modular_m3_porca_sextavada_com_furos.blend",
+      "tamanho_blend_kb": 1233.6,
+      "pecas": [
+        {
+          "nome": "Base_Inferior",
+          "estanque": true,
+          "arestas_nao_manifold": 0,
+          "arestas_abertas": 0,
+          "vertices_soltos": 0,
+          "triangulos": 2848,
+          "volume_cm3": 47.9,
+          "dimensoes_mm": [
+            151.0,
+            60.0,
+            12.5
+          ]
+        },
+        {
+          "nome": "Coluna_Esquerda_Portas",
+          "estanque": true,
+          "arestas_nao_manifold": 0,
+          "arestas_abertas": 0,
+          "vertices_soltos": 0,
+          "triangulos": 2196,
+          "volume_cm3": 25.24,
+          "dimensoes_mm": [
+            11.0,
+            42.0,
+            88.0
+          ]
+        },
+        {
+          "nome": "Coluna_Direita_Grip",
+          "estanque": true,
+          "arestas_nao_manifold": 0,
+          "arestas_abertas": 0,
+          "vertices_soltos": 0,
+          "triangulos": 2580,
+          "volume_cm3": 35.37,
+          "dimensoes_mm": [
+            11.0,
+            56.0,
+            88.0
+          ]
+        },
+        {
+          "nome": "Tampa_Superior",
+          "estanque": true,
+          "arestas_nao_manifold": 0,
+          "arestas_abertas": 0,
+          "vertices_soltos": 0,
+          "triangulos": 3838,
+          "volume_cm3": 38.17,
+          "dimensoes_mm": [
+            151.0,
+            47.0,
+            14.5
+          ]
+        }
+      ],
+      "stls": {
+        "base_inferior.stl": {
+          "triangulos": 2848,
+          "dimensoes_mm": [
+            151.0,
+            60.0,
+            12.5
+          ],
+          "tamanho_kb": 139.1
+        },
+        "coluna_esquerda_portas.stl": {
+          "triangulos": 2196,
+          "dimensoes_mm": [
+            88.0,
+            42.0,
+            11.0
+          ],
+          "tamanho_kb": 107.3
+        },
+        "coluna_direita_grip.stl": {
+          "triangulos": 2580,
+          "dimensoes_mm": [
+            88.0,
+            56.0,
+            11.0
+          ],
+          "tamanho_kb": 126.1
+        },
+        "tampa_superior.stl": {
+          "triangulos": 3838,
+          "dimensoes_mm": [
+            151.0,
+            47.0,
+            14.5
+          ],
+          "tamanho_kb": 187.5
+        },
+        "conjunto_montado_referencia.stl": {
+          "triangulos": 11462,
+          "dimensoes_mm": [
+            151.0,
+            60.0,
+            110.5
+          ],
+          "tamanho_kb": 559.8
+        }
+      }
+    },
+    {
+      "identificador": "10_modular_m3_porca_sextavada_sem_furos",
+      "descricao": "4 partes limpas com parafusos M3 + porcas sextavadas laterais + furo 1/4\" inferior",
+      "modo_inteirico": false,
+      "com_furos": false,
+      "tipo_junta": "m3_porca_sextavada",
+      "ferragens": "8× parafuso Allen DIN 912 M3×20 mm + 8× porca sextavada M3 DIN 934",
+      "arquivo_blend": "modelos_blend/10_modular_m3_porca_sextavada_sem_furos.blend",
+      "tamanho_blend_kb": 979.2,
+      "pecas": [
+        {
+          "nome": "Base_Inferior",
+          "estanque": true,
+          "arestas_nao_manifold": 0,
+          "arestas_abertas": 0,
+          "vertices_soltos": 0,
+          "triangulos": 1984,
+          "volume_cm3": 48.72,
+          "dimensoes_mm": [
+            151.0,
+            60.0,
+            12.5
+          ]
+        },
+        {
+          "nome": "Coluna_Esquerda_Portas",
+          "estanque": true,
+          "arestas_nao_manifold": 0,
+          "arestas_abertas": 0,
+          "vertices_soltos": 0,
+          "triangulos": 1388,
+          "volume_cm3": 26.29,
+          "dimensoes_mm": [
+            11.0,
+            42.0,
+            88.0
+          ]
+        },
+        {
+          "nome": "Coluna_Direita_Grip",
+          "estanque": true,
+          "arestas_nao_manifold": 0,
+          "arestas_abertas": 0,
+          "vertices_soltos": 0,
+          "triangulos": 1380,
+          "volume_cm3": 36.94,
+          "dimensoes_mm": [
+            11.0,
+            56.0,
+            88.0
+          ]
+        },
+        {
+          "nome": "Tampa_Superior",
+          "estanque": true,
+          "arestas_nao_manifold": 0,
+          "arestas_abertas": 0,
+          "vertices_soltos": 0,
+          "triangulos": 1516,
+          "volume_cm3": 39.07,
+          "dimensoes_mm": [
+            151.0,
+            47.0,
+            9.0
+          ]
+        }
+      ],
+      "stls": {
+        "base_inferior.stl": {
+          "triangulos": 1984,
+          "dimensoes_mm": [
+            151.0,
+            60.0,
+            12.5
+          ],
+          "tamanho_kb": 97.0
+        },
+        "coluna_esquerda_portas.stl": {
+          "triangulos": 1388,
+          "dimensoes_mm": [
+            88.0,
+            42.0,
+            11.0
+          ],
+          "tamanho_kb": 67.9
+        },
+        "coluna_direita_grip.stl": {
+          "triangulos": 1380,
+          "dimensoes_mm": [
+            88.0,
+            56.0,
+            11.0
+          ],
+          "tamanho_kb": 67.5
+        },
+        "tampa_superior.stl": {
+          "triangulos": 1516,
+          "dimensoes_mm": [
+            151.0,
+            47.0,
+            9.0
+          ],
+          "tamanho_kb": 74.1
+        },
+        "conjunto_montado_referencia.stl": {
+          "triangulos": 6268,
+          "dimensoes_mm": [
+            151.0,
+            60.0,
+            105.0
+          ],
+          "tamanho_kb": 306.1
+        }
+      }
+    }
+  ]
+}
