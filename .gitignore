@@ -52,3 +52,8 @@ __pycache__/
 *.blend2
 __pycache__/
 *.pyc
+
+# Páginas HTML salvas localmente do navegador (não versionar)
+referencias/anuncio/*.html
+referencias/anuncio/*.htm
+referencias/anuncio/*_files/
