@@ -2,13 +2,13 @@
   "versoes": [
     {
       "identificador": "01_inteirica_com_furos",
-      "descricao": "Peça única inteiriça com furos M5, handle 3/8\"+ARRI, sapata fria e furo 1/4\" inferior",
+      "descricao": "Peça única inteiriça esguia com furos M5, handle 3/8\"+ARRI, sapata fria e furo 1/4\" inferior",
       "modo_inteirico": true,
       "com_furos": true,
       "tipo_junta": null,
       "ferragens": "Apenas parafuso inferior 1/4\"-20",
       "arquivo_blend": "modelos_blend/01_inteirica_com_furos.blend",
-      "tamanho_blend_kb": 814.7,
+      "tamanho_blend_kb": 826.0,
       "pecas": [
         {
           "nome": "Gaiola_Inteirica",
@@ -16,36 +16,36 @@
           "arestas_nao_manifold": 0,
           "arestas_abertas": 0,
           "vertices_soltos": 0,
-          "triangulos": 6566,
-          "volume_cm3": 150.28,
+          "triangulos": 6816,
+          "volume_cm3": 89.74,
           "dimensoes_mm": [
-            151.0,
-            60.0,
-            110.5
+            146.1,
+            55.0,
+            104.0
           ]
         }
       ],
       "stls": {
         "gaiola_inteirica.stl": {
-          "triangulos": 6566,
+          "triangulos": 6816,
           "dimensoes_mm": [
-            151.0,
-            60.0,
-            110.5
+            146.1,
+            55.0,
+            104.0
           ],
-          "tamanho_kb": 320.7
+          "tamanho_kb": 332.9
         }
       }
     },
     {
       "identificador": "02_inteirica_sem_furos",
-      "descricao": "Peça única inteiriça limpa (sem furos de acessórios/sapata), mantendo apenas furo 1/4\" inferior",
+      "descricao": "Peça única inteiriça esguia limpa (sem furos de acessórios/sapata), mantendo furo 1/4\" inferior",
       "modo_inteirico": true,
       "com_furos": false,
       "tipo_junta": null,
       "ferragens": "Apenas parafuso inferior 1/4\"-20",
       "arquivo_blend": "modelos_blend/02_inteirica_sem_furos.blend",
-      "tamanho_blend_kb": 560.7,
+      "tamanho_blend_kb": 571.9,
       "pecas": [
         {
           "nome": "Gaiola_Inteirica",
@@ -53,36 +53,36 @@
           "arestas_nao_manifold": 0,
           "arestas_abertas": 0,
           "vertices_soltos": 0,
-          "triangulos": 1392,
-          "volume_cm3": 154.6,
+          "triangulos": 1616,
+          "volume_cm3": 92.97,
           "dimensoes_mm": [
-            151.0,
-            60.0,
-            105.0
+            146.1,
+            55.0,
+            99.5
           ]
         }
       ],
       "stls": {
         "gaiola_inteirica.stl": {
-          "triangulos": 1392,
+          "triangulos": 1616,
           "dimensoes_mm": [
-            151.0,
-            60.0,
-            105.0
+            146.1,
+            55.0,
+            99.5
           ],
-          "tamanho_kb": 68.1
+          "tamanho_kb": 79.0
         }
       }
     },
     {
       "identificador": "03_modular_m4_rosca_direta_com_furos",
-      "descricao": "4 partes com parafusos M4 rosca direta no material + furos M5, handle e sapata fria",
+      "descricao": "4 partes esguias com parafusos M4 rosca direta + furos M5, handle e sapata fria",
       "modo_inteirico": false,
       "com_furos": true,
       "tipo_junta": "m4_rosca_direta",
       "ferragens": "8× parafuso Allen DIN 912 M4×20 mm",
       "arquivo_blend": "modelos_blend/03_modular_m4_rosca_direta_com_furos.blend",
-      "tamanho_blend_kb": 1113.1,
+      "tamanho_blend_kb": 1119.7,
       "pecas": [
         {
           "nome": "Base_Inferior",
@@ -90,12 +90,12 @@
           "arestas_nao_manifold": 0,
           "arestas_abertas": 0,
           "vertices_soltos": 0,
-          "triangulos": 2852,
-          "volume_cm3": 47.41,
+          "triangulos": 3016,
+          "volume_cm3": 30.82,
           "dimensoes_mm": [
-            151.0,
-            60.0,
-            12.5
+            146.1,
+            55.0,
+            15.0
           ]
         },
         {
@@ -104,12 +104,12 @@
           "arestas_nao_manifold": 0,
           "arestas_abertas": 0,
           "vertices_soltos": 0,
-          "triangulos": 1580,
-          "volume_cm3": 25.73,
+          "triangulos": 1588,
+          "volume_cm3": 13.18,
           "dimensoes_mm": [
-            11.0,
-            42.0,
-            88.0
+            6.8,
+            38.0,
+            86.8
           ]
         },
         {
@@ -118,12 +118,12 @@
           "arestas_nao_manifold": 0,
           "arestas_abertas": 0,
           "vertices_soltos": 0,
-          "triangulos": 1964,
-          "volume_cm3": 35.86,
+          "triangulos": 1972,
+          "volume_cm3": 18.61,
           "dimensoes_mm": [
-            11.0,
-            56.0,
-            88.0
+            6.8,
+            51.0,
+            86.8
           ]
         },
         {
@@ -132,72 +132,72 @@
           "arestas_nao_manifold": 0,
           "arestas_abertas": 0,
           "vertices_soltos": 0,
-          "triangulos": 3838,
-          "volume_cm3": 37.71,
+          "triangulos": 3800,
+          "volume_cm3": 24.2,
           "dimensoes_mm": [
-            151.0,
-            47.0,
-            14.5
+            146.1,
+            43.0,
+            11.5
           ]
         }
       ],
       "stls": {
         "base_inferior.stl": {
-          "triangulos": 2852,
+          "triangulos": 3016,
           "dimensoes_mm": [
-            151.0,
-            60.0,
-            12.5
+            146.1,
+            55.0,
+            15.0
           ],
-          "tamanho_kb": 139.3
+          "tamanho_kb": 147.3
         },
         "coluna_esquerda_portas.stl": {
-          "triangulos": 1580,
+          "triangulos": 1588,
           "dimensoes_mm": [
-            88.0,
-            42.0,
-            11.0
+            86.8,
+            38.0,
+            6.8
           ],
-          "tamanho_kb": 77.2
+          "tamanho_kb": 77.6
         },
         "coluna_direita_grip.stl": {
-          "triangulos": 1964,
+          "triangulos": 1972,
           "dimensoes_mm": [
-            88.0,
-            56.0,
-            11.0
+            86.8,
+            51.0,
+            6.8
           ],
-          "tamanho_kb": 96.0
+          "tamanho_kb": 96.4
         },
         "tampa_superior.stl": {
-          "triangulos": 3838,
+          "triangulos": 3800,
           "dimensoes_mm": [
-            151.0,
-            47.0,
-            14.5
+            146.1,
+            43.0,
+            11.5
           ],
-          "tamanho_kb": 187.5
+          "tamanho_kb": 185.6
         },
         "conjunto_montado_referencia.stl": {
-          "triangulos": 10234,
+          "triangulos": 10376,
           "dimensoes_mm": [
-            151.0,
-            60.0,
-            110.5
+            146.1,
+            55.0,
+            104.0
           ],
-          "tamanho_kb": 499.8
+          "tamanho_kb": 506.7
         }
       }
     },
     {
       "identificador": "04_modular_m4_rosca_direta_sem_furos",
-      "descricao": "4 partes limpas com parafusos M4 rosca direta no material + furo 1/4\" inferior",
+      "descricao": "4 partes esguias limpas com parafusos M4 rosca direta + furo 1/4\" inferior",
       "modo_inteirico": false,
       "com_furos": false,
       "tipo_junta": "m4_rosca_direta",
       "ferragens": "8× parafuso Allen DIN 912 M4×20 mm",
       "arquivo_blend": "modelos_blend/04_modular_m4_rosca_direta_sem_furos.blend",
-      "tamanho_blend_kb": 858.5,
+      "tamanho_blend_kb": 865.8,
       "pecas": [
         {
           "nome": "Base_Inferior",
@@ -205,12 +205,12 @@
           "arestas_nao_manifold": 0,
           "arestas_abertas": 0,
           "vertices_soltos": 0,
-          "triangulos": 1984,
-          "volume_cm3": 48.23,
+          "triangulos": 2168,
+          "volume_cm3": 31.43,
           "dimensoes_mm": [
-            151.0,
-            60.0,
-            12.5
+            146.1,
+            55.0,
+            15.0
           ]
         },
         {
@@ -220,11 +220,11 @@
           "arestas_abertas": 0,
           "vertices_soltos": 0,
           "triangulos": 772,
-          "volume_cm3": 26.77,
+          "volume_cm3": 13.82,
           "dimensoes_mm": [
-            11.0,
-            42.0,
-            88.0
+            6.8,
+            38.0,
+            86.8
           ]
         },
         {
@@ -234,11 +234,11 @@
           "arestas_abertas": 0,
           "vertices_soltos": 0,
           "triangulos": 764,
-          "volume_cm3": 37.43,
+          "volume_cm3": 19.57,
           "dimensoes_mm": [
-            11.0,
-            56.0,
-            88.0
+            6.8,
+            51.0,
+            86.8
           ]
         },
         {
@@ -247,72 +247,72 @@
           "arestas_nao_manifold": 0,
           "arestas_abertas": 0,
           "vertices_soltos": 0,
-          "triangulos": 1516,
-          "volume_cm3": 38.6,
+          "triangulos": 1480,
+          "volume_cm3": 25.21,
           "dimensoes_mm": [
-            151.0,
-            47.0,
-            9.0
+            146.1,
+            43.0,
+            7.0
           ]
         }
       ],
       "stls": {
         "base_inferior.stl": {
-          "triangulos": 1984,
+          "triangulos": 2168,
           "dimensoes_mm": [
-            151.0,
-            60.0,
-            12.5
+            146.1,
+            55.0,
+            15.0
           ],
-          "tamanho_kb": 97.0
+          "tamanho_kb": 105.9
         },
         "coluna_esquerda_portas.stl": {
           "triangulos": 772,
           "dimensoes_mm": [
-            88.0,
-            42.0,
-            11.0
+            86.8,
+            38.0,
+            6.8
           ],
           "tamanho_kb": 37.8
         },
         "coluna_direita_grip.stl": {
           "triangulos": 764,
           "dimensoes_mm": [
-            88.0,
-            56.0,
-            11.0
+            86.8,
+            51.0,
+            6.8
           ],
           "tamanho_kb": 37.4
         },
         "tampa_superior.stl": {
-          "triangulos": 1516,
+          "triangulos": 1480,
           "dimensoes_mm": [
-            151.0,
-            47.0,
-            9.0
+            146.1,
+            43.0,
+            7.0
           ],
-          "tamanho_kb": 74.1
+          "tamanho_kb": 72.3
         },
         "conjunto_montado_referencia.stl": {
-          "triangulos": 5036,
+          "triangulos": 5184,
           "dimensoes_mm": [
-            151.0,
-            60.0,
-            105.0
+            146.1,
+            55.0,
+            99.5
           ],
-          "tamanho_kb": 246.0
+          "tamanho_kb": 253.2
         }
       }
     },
     {
       "identificador": "05_modular_m4_porca_sextavada_com_furos",
-      "descricao": "4 partes com parafusos M4 + porcas sextavadas laterais + furos M5, handle e sapata fria",
+      "descricao": "4 partes esguias com parafusos M4 + porcas sextavadas em flange local + furos M5, handle e sapata",
       "modo_inteirico": false,
       "com_furos": true,
       "tipo_junta": "m4_porca_sextavada",
       "ferragens": "8× parafuso Allen DIN 912 M4×20 mm + 8× porca sextavada M4 DIN 934",
       "arquivo_blend": "modelos_blend/05_modular_m4_porca_sextavada_com_furos.blend",
-      "tamanho_blend_kb": 1233.2,
+      "tamanho_blend_kb": 1252.5,
       "pecas": [
         {
           "nome": "Base_Inferior",
@@ -320,12 +320,12 @@
           "arestas_nao_manifold": 0,
           "arestas_abertas": 0,
           "vertices_soltos": 0,
-          "triangulos": 2852,
-          "volume_cm3": 47.41,
+          "triangulos": 3100,
+          "volume_cm3": 32.94,
           "dimensoes_mm": [
-            151.0,
-            60.0,
-            12.5
+            152.5,
+            55.0,
+            15.0
           ]
         },
         {
@@ -334,12 +334,12 @@
           "arestas_nao_manifold": 0,
           "arestas_abertas": 0,
           "vertices_soltos": 0,
-          "triangulos": 2188,
-          "volume_cm3": 24.49,
+          "triangulos": 2256,
+          "volume_cm3": 15.35,
           "dimensoes_mm": [
-            11.0,
-            42.0,
-            88.0
+            10.0,
+            38.0,
+            86.8
           ]
         },
         {
@@ -348,12 +348,12 @@
           "arestas_nao_manifold": 0,
           "arestas_abertas": 0,
           "vertices_soltos": 0,
-          "triangulos": 2572,
-          "volume_cm3": 34.62,
+          "triangulos": 2656,
+          "volume_cm3": 20.93,
           "dimensoes_mm": [
-            11.0,
-            56.0,
-            88.0
+            10.0,
+            51.0,
+            86.8
           ]
         },
         {
@@ -362,72 +362,72 @@
           "arestas_nao_manifold": 0,
           "arestas_abertas": 0,
           "vertices_soltos": 0,
-          "triangulos": 3838,
-          "volume_cm3": 37.71,
+          "triangulos": 3878,
+          "volume_cm3": 25.73,
           "dimensoes_mm": [
-            151.0,
-            47.0,
-            14.5
+            152.5,
+            43.0,
+            11.5
           ]
         }
       ],
       "stls": {
         "base_inferior.stl": {
-          "triangulos": 2852,
+          "triangulos": 3100,
           "dimensoes_mm": [
-            151.0,
-            60.0,
-            12.5
+            152.5,
+            55.0,
+            15.0
           ],
-          "tamanho_kb": 139.3
+          "tamanho_kb": 151.4
         },
         "coluna_esquerda_portas.stl": {
-          "triangulos": 2188,
+          "triangulos": 2256,
           "dimensoes_mm": [
-            88.0,
-            42.0,
-            11.0
+            86.8,
+            38.0,
+            10.0
           ],
-          "tamanho_kb": 106.9
+          "tamanho_kb": 110.2
         },
         "coluna_direita_grip.stl": {
-          "triangulos": 2572,
+          "triangulos": 2656,
           "dimensoes_mm": [
-            88.0,
-            56.0,
-            11.0
+            86.8,
+            51.0,
+            10.0
           ],
-          "tamanho_kb": 125.7
+          "tamanho_kb": 129.8
         },
         "tampa_superior.stl": {
-          "triangulos": 3838,
+          "triangulos": 3878,
           "dimensoes_mm": [
-            151.0,
-            47.0,
-            14.5
+            152.5,
+            43.0,
+            11.5
           ],
-          "tamanho_kb": 187.5
+          "tamanho_kb": 189.4
         },
         "conjunto_montado_referencia.stl": {
-          "triangulos": 11450,
+          "triangulos": 11890,
           "dimensoes_mm": [
-            151.0,
-            60.0,
-            110.5
+            152.5,
+            55.0,
+            104.0
           ],
-          "tamanho_kb": 559.2
+          "tamanho_kb": 580.6
         }
       }
     },
     {
       "identificador": "06_modular_m4_porca_sextavada_sem_furos",
-      "descricao": "4 partes limpas com parafusos M4 + porcas sextavadas laterais + furo 1/4\" inferior",
+      "descricao": "4 partes esguias limpas com parafusos M4 + porcas sextavadas em flange local + furo 1/4\"",
       "modo_inteirico": false,
       "com_furos": false,
       "tipo_junta": "m4_porca_sextavada",
       "ferragens": "8× parafuso Allen DIN 912 M4×20 mm + 8× porca sextavada M4 DIN 934",
       "arquivo_blend": "modelos_blend/06_modular_m4_porca_sextavada_sem_furos.blend",
-      "tamanho_blend_kb": 978.6,
+      "tamanho_blend_kb": 998.3,
       "pecas": [
         {
           "nome": "Base_Inferior",
@@ -435,12 +435,12 @@
           "arestas_nao_manifold": 0,
           "arestas_abertas": 0,
           "vertices_soltos": 0,
-          "triangulos": 1984,
-          "volume_cm3": 48.23,
+          "triangulos": 2252,
+          "volume_cm3": 33.55,
           "dimensoes_mm": [
-            151.0,
-            60.0,
-            12.5
+            152.5,
+            55.0,
+            15.0
           ]
         },
         {
@@ -449,12 +449,12 @@
           "arestas_nao_manifold": 0,
           "arestas_abertas": 0,
           "vertices_soltos": 0,
-          "triangulos": 1380,
-          "volume_cm3": 25.53,
+          "triangulos": 1440,
+          "volume_cm3": 16.04,
           "dimensoes_mm": [
-            11.0,
-            42.0,
-            88.0
+            10.0,
+            38.0,
+            86.8
           ]
         },
         {
@@ -463,12 +463,12 @@
           "arestas_nao_manifold": 0,
           "arestas_abertas": 0,
           "vertices_soltos": 0,
-          "triangulos": 1372,
-          "volume_cm3": 36.18,
+          "triangulos": 1444,
+          "volume_cm3": 22.05,
           "dimensoes_mm": [
-            11.0,
-            56.0,
-            88.0
+            10.0,
+            51.0,
+            86.8
           ]
         },
         {
@@ -477,72 +477,72 @@
           "arestas_nao_manifold": 0,
           "arestas_abertas": 0,
           "vertices_soltos": 0,
-          "triangulos": 1516,
-          "volume_cm3": 38.6,
+          "triangulos": 1556,
+          "volume_cm3": 26.74,
           "dimensoes_mm": [
-            151.0,
-            47.0,
-            9.0
+            152.5,
+            43.0,
+            7.0
           ]
         }
       ],
       "stls": {
         "base_inferior.stl": {
-          "triangulos": 1984,
+          "triangulos": 2252,
           "dimensoes_mm": [
-            151.0,
-            60.0,
-            12.5
+            152.5,
+            55.0,
+            15.0
           ],
-          "tamanho_kb": 97.0
+          "tamanho_kb": 110.0
         },
         "coluna_esquerda_portas.stl": {
-          "triangulos": 1380,
+          "triangulos": 1440,
           "dimensoes_mm": [
-            88.0,
-            42.0,
-            11.0
+            86.8,
+            38.0,
+            10.0
           ],
-          "tamanho_kb": 67.5
+          "tamanho_kb": 70.4
         },
         "coluna_direita_grip.stl": {
-          "triangulos": 1372,
+          "triangulos": 1444,
           "dimensoes_mm": [
-            88.0,
-            56.0,
-            11.0
+            86.8,
+            51.0,
+            10.0
           ],
-          "tamanho_kb": 67.1
+          "tamanho_kb": 70.6
         },
         "tampa_superior.stl": {
-          "triangulos": 1516,
+          "triangulos": 1556,
           "dimensoes_mm": [
-            151.0,
-            47.0,
-            9.0
+            152.5,
+            43.0,
+            7.0
           ],
-          "tamanho_kb": 74.1
+          "tamanho_kb": 76.1
         },
         "conjunto_montado_referencia.stl": {
-          "triangulos": 6252,
+          "triangulos": 6692,
           "dimensoes_mm": [
-            151.0,
-            60.0,
-            105.0
+            152.5,
+            55.0,
+            99.5
           ],
-          "tamanho_kb": 305.4
+          "tamanho_kb": 326.8
         }
       }
     },
     {
       "identificador": "07_modular_m3_rosca_direta_com_furos",
-      "descricao": "4 partes com parafusos M3 rosca direta no material + furos M5, handle e sapata fria",
+      "descricao": "4 partes esguias com parafusos M3 rosca direta + furos M5, handle e sapata fria",
       "modo_inteirico": false,
       "com_furos": true,
       "tipo_junta": "m3_rosca_direta",
-      "ferragens": "8× parafuso Allen DIN 912 M3×20 mm",
+      "ferragens": "8× parafuso Allen DIN 912 M3×18 mm",
       "arquivo_blend": "modelos_blend/07_modular_m3_rosca_direta_com_furos.blend",
-      "tamanho_blend_kb": 1113.0,
+      "tamanho_blend_kb": 1124.7,
       "pecas": [
         {
           "nome": "Base_Inferior",
@@ -550,12 +550,12 @@
           "arestas_nao_manifold": 0,
           "arestas_abertas": 0,
           "vertices_soltos": 0,
-          "triangulos": 2848,
-          "volume_cm3": 47.9,
+          "triangulos": 3072,
+          "volume_cm3": 31.18,
           "dimensoes_mm": [
-            151.0,
-            60.0,
-            12.5
+            146.1,
+            55.0,
+            15.0
           ]
         },
         {
@@ -564,12 +564,12 @@
           "arestas_nao_manifold": 0,
           "arestas_abertas": 0,
           "vertices_soltos": 0,
-          "triangulos": 1580,
-          "volume_cm3": 25.99,
+          "triangulos": 1588,
+          "volume_cm3": 13.44,
           "dimensoes_mm": [
-            11.0,
-            42.0,
-            88.0
+            6.8,
+            38.0,
+            86.8
           ]
         },
         {
@@ -578,12 +578,12 @@
           "arestas_nao_manifold": 0,
           "arestas_abertas": 0,
           "vertices_soltos": 0,
-          "triangulos": 1964,
-          "volume_cm3": 36.12,
+          "triangulos": 1972,
+          "volume_cm3": 18.87,
           "dimensoes_mm": [
-            11.0,
-            56.0,
-            88.0
+            6.8,
+            51.0,
+            86.8
           ]
         },
         {
@@ -592,72 +592,72 @@
           "arestas_nao_manifold": 0,
           "arestas_abertas": 0,
           "vertices_soltos": 0,
-          "triangulos": 3838,
-          "volume_cm3": 38.17,
+          "triangulos": 3848,
+          "volume_cm3": 24.54,
           "dimensoes_mm": [
-            151.0,
-            47.0,
-            14.5
+            146.1,
+            43.0,
+            11.5
           ]
         }
       ],
       "stls": {
         "base_inferior.stl": {
-          "triangulos": 2848,
+          "triangulos": 3072,
           "dimensoes_mm": [
-            151.0,
-            60.0,
-            12.5
+            146.1,
+            55.0,
+            15.0
           ],
-          "tamanho_kb": 139.1
+          "tamanho_kb": 150.1
         },
         "coluna_esquerda_portas.stl": {
-          "triangulos": 1580,
+          "triangulos": 1588,
           "dimensoes_mm": [
-            88.0,
-            42.0,
-            11.0
+            86.8,
+            38.0,
+            6.8
           ],
-          "tamanho_kb": 77.2
+          "tamanho_kb": 77.6
         },
         "coluna_direita_grip.stl": {
-          "triangulos": 1964,
+          "triangulos": 1972,
           "dimensoes_mm": [
-            88.0,
-            56.0,
-            11.0
+            86.8,
+            51.0,
+            6.8
           ],
-          "tamanho_kb": 96.0
+          "tamanho_kb": 96.4
         },
         "tampa_superior.stl": {
-          "triangulos": 3838,
+          "triangulos": 3848,
           "dimensoes_mm": [
-            151.0,
-            47.0,
-            14.5
+            146.1,
+            43.0,
+            11.5
           ],
-          "tamanho_kb": 187.5
+          "tamanho_kb": 188.0
         },
         "conjunto_montado_referencia.stl": {
-          "triangulos": 10230,
+          "triangulos": 10480,
           "dimensoes_mm": [
-            151.0,
-            60.0,
-            110.5
+            146.1,
+            55.0,
+            104.0
           ],
-          "tamanho_kb": 499.6
+          "tamanho_kb": 511.8
         }
       }
     },
     {
       "identificador": "08_modular_m3_rosca_direta_sem_furos",
-      "descricao": "4 partes limpas com parafusos M3 rosca direta no material + furo 1/4\" inferior",
+      "descricao": "4 partes esguias limpas com parafusos M3 rosca direta + furo 1/4\" inferior",
       "modo_inteirico": false,
       "com_furos": false,
       "tipo_junta": "m3_rosca_direta",
-      "ferragens": "8× parafuso Allen DIN 912 M3×20 mm",
+      "ferragens": "8× parafuso Allen DIN 912 M3×18 mm",
       "arquivo_blend": "modelos_blend/08_modular_m3_rosca_direta_sem_furos.blend",
-      "tamanho_blend_kb": 858.5,
+      "tamanho_blend_kb": 870.6,
       "pecas": [
         {
           "nome": "Base_Inferior",
@@ -665,12 +665,12 @@
           "arestas_nao_manifold": 0,
           "arestas_abertas": 0,
           "vertices_soltos": 0,
-          "triangulos": 1984,
-          "volume_cm3": 48.72,
+          "triangulos": 2220,
+          "volume_cm3": 31.78,
           "dimensoes_mm": [
-            151.0,
-            60.0,
-            12.5
+            146.1,
+            55.0,
+            15.0
           ]
         },
         {
@@ -680,11 +680,11 @@
           "arestas_abertas": 0,
           "vertices_soltos": 0,
           "triangulos": 772,
-          "volume_cm3": 27.03,
+          "volume_cm3": 14.08,
           "dimensoes_mm": [
-            11.0,
-            42.0,
-            88.0
+            6.8,
+            38.0,
+            86.8
           ]
         },
         {
@@ -694,11 +694,11 @@
           "arestas_abertas": 0,
           "vertices_soltos": 0,
           "triangulos": 764,
-          "volume_cm3": 37.69,
+          "volume_cm3": 19.83,
           "dimensoes_mm": [
-            11.0,
-            56.0,
-            88.0
+            6.8,
+            51.0,
+            86.8
           ]
         },
         {
@@ -707,72 +707,72 @@
           "arestas_nao_manifold": 0,
           "arestas_abertas": 0,
           "vertices_soltos": 0,
-          "triangulos": 1516,
-          "volume_cm3": 39.07,
+          "triangulos": 1524,
+          "volume_cm3": 25.55,
           "dimensoes_mm": [
-            151.0,
-            47.0,
-            9.0
+            146.1,
+            43.0,
+            7.0
           ]
         }
       ],
       "stls": {
         "base_inferior.stl": {
-          "triangulos": 1984,
+          "triangulos": 2220,
           "dimensoes_mm": [
-            151.0,
-            60.0,
-            12.5
+            146.1,
+            55.0,
+            15.0
           ],
-          "tamanho_kb": 97.0
+          "tamanho_kb": 108.5
         },
         "coluna_esquerda_portas.stl": {
           "triangulos": 772,
           "dimensoes_mm": [
-            88.0,
-            42.0,
-            11.0
+            86.8,
+            38.0,
+            6.8
           ],
           "tamanho_kb": 37.8
         },
         "coluna_direita_grip.stl": {
           "triangulos": 764,
           "dimensoes_mm": [
-            88.0,
-            56.0,
-            11.0
+            86.8,
+            51.0,
+            6.8
           ],
           "tamanho_kb": 37.4
         },
         "tampa_superior.stl": {
-          "triangulos": 1516,
+          "triangulos": 1524,
           "dimensoes_mm": [
-            151.0,
-            47.0,
-            9.0
+            146.1,
+            43.0,
+            7.0
           ],
-          "tamanho_kb": 74.1
+          "tamanho_kb": 74.5
         },
         "conjunto_montado_referencia.stl": {
-          "triangulos": 5036,
+          "triangulos": 5280,
           "dimensoes_mm": [
-            151.0,
-            60.0,
-            105.0
+            146.1,
+            55.0,
+            99.5
           ],
-          "tamanho_kb": 246.0
+          "tamanho_kb": 257.9
         }
       }
     },
     {
       "identificador": "09_modular_m3_porca_sextavada_com_furos",
-      "descricao": "4 partes com parafusos M3 + porcas sextavadas laterais + furos M5, handle e sapata fria",
+      "descricao": "4 partes esguias com parafusos M3 + porcas sextavadas em flange local + furos M5, handle e sapata",
       "modo_inteirico": false,
       "com_furos": true,
       "tipo_junta": "m3_porca_sextavada",
-      "ferragens": "8× parafuso Allen DIN 912 M3×20 mm + 8× porca sextavada M3 DIN 934",
+      "ferragens": "8× parafuso Allen DIN 912 M3×18 mm + 8× porca sextavada M3 DIN 934",
       "arquivo_blend": "modelos_blend/09_modular_m3_porca_sextavada_com_furos.blend",
-      "tamanho_blend_kb": 1233.6,
+      "tamanho_blend_kb": 1252.4,
       "pecas": [
         {
           "nome": "Base_Inferior",
@@ -780,12 +780,12 @@
           "arestas_nao_manifold": 0,
           "arestas_abertas": 0,
           "vertices_soltos": 0,
-          "triangulos": 2848,
-          "volume_cm3": 47.9,
+          "triangulos": 3100,
+          "volume_cm3": 32.51,
           "dimensoes_mm": [
-            151.0,
-            60.0,
-            12.5
+            150.1,
+            55.0,
+            15.0
           ]
         },
         {
@@ -794,12 +794,12 @@
           "arestas_nao_manifold": 0,
           "arestas_abertas": 0,
           "vertices_soltos": 0,
-          "triangulos": 2196,
-          "volume_cm3": 25.24,
+          "triangulos": 2248,
+          "volume_cm3": 14.8,
           "dimensoes_mm": [
-            11.0,
-            42.0,
-            88.0
+            8.8,
+            38.0,
+            86.8
           ]
         },
         {
@@ -808,12 +808,12 @@
           "arestas_nao_manifold": 0,
           "arestas_abertas": 0,
           "vertices_soltos": 0,
-          "triangulos": 2580,
-          "volume_cm3": 35.37,
+          "triangulos": 2636,
+          "volume_cm3": 20.33,
           "dimensoes_mm": [
-            11.0,
-            56.0,
-            88.0
+            8.8,
+            51.0,
+            86.8
           ]
         },
         {
@@ -822,72 +822,72 @@
           "arestas_nao_manifold": 0,
           "arestas_abertas": 0,
           "vertices_soltos": 0,
-          "triangulos": 3838,
-          "volume_cm3": 38.17,
+          "triangulos": 3884,
+          "volume_cm3": 25.51,
           "dimensoes_mm": [
-            151.0,
-            47.0,
-            14.5
+            150.1,
+            43.0,
+            11.5
           ]
         }
       ],
       "stls": {
         "base_inferior.stl": {
-          "triangulos": 2848,
+          "triangulos": 3100,
           "dimensoes_mm": [
-            151.0,
-            60.0,
-            12.5
+            150.1,
+            55.0,
+            15.0
           ],
-          "tamanho_kb": 139.1
+          "tamanho_kb": 151.4
         },
         "coluna_esquerda_portas.stl": {
-          "triangulos": 2196,
+          "triangulos": 2248,
           "dimensoes_mm": [
-            88.0,
-            42.0,
-            11.0
+            86.8,
+            38.0,
+            8.8
           ],
-          "tamanho_kb": 107.3
+          "tamanho_kb": 109.8
         },
         "coluna_direita_grip.stl": {
-          "triangulos": 2580,
+          "triangulos": 2636,
           "dimensoes_mm": [
-            88.0,
-            56.0,
-            11.0
+            86.8,
+            51.0,
+            8.8
           ],
-          "tamanho_kb": 126.1
+          "tamanho_kb": 128.8
         },
         "tampa_superior.stl": {
-          "triangulos": 3838,
+          "triangulos": 3884,
           "dimensoes_mm": [
-            151.0,
-            47.0,
-            14.5
+            150.1,
+            43.0,
+            11.5
           ],
-          "tamanho_kb": 187.5
+          "tamanho_kb": 189.7
         },
         "conjunto_montado_referencia.stl": {
-          "triangulos": 11462,
+          "triangulos": 11868,
           "dimensoes_mm": [
-            151.0,
-            60.0,
-            110.5
+            150.1,
+            55.0,
+            104.0
           ],
-          "tamanho_kb": 559.8
+          "tamanho_kb": 579.6
         }
       }
     },
     {
       "identificador": "10_modular_m3_porca_sextavada_sem_furos",
-      "descricao": "4 partes limpas com parafusos M3 + porcas sextavadas laterais + furo 1/4\" inferior",
+      "descricao": "4 partes esguias limpas com parafusos M3 + porcas sextavadas em flange local + furo 1/4\"",
       "modo_inteirico": false,
       "com_furos": false,
       "tipo_junta": "m3_porca_sextavada",
-      "ferragens": "8× parafuso Allen DIN 912 M3×20 mm + 8× porca sextavada M3 DIN 934",
+      "ferragens": "8× parafuso Allen DIN 912 M3×18 mm + 8× porca sextavada M3 DIN 934",
       "arquivo_blend": "modelos_blend/10_modular_m3_porca_sextavada_sem_furos.blend",
-      "tamanho_blend_kb": 979.2,
+      "tamanho_blend_kb": 998.4,
       "pecas": [
         {
           "nome": "Base_Inferior",
@@ -895,12 +895,12 @@
           "arestas_nao_manifold": 0,
           "arestas_abertas": 0,
           "vertices_soltos": 0,
-          "triangulos": 1984,
-          "volume_cm3": 48.72,
+          "triangulos": 2252,
+          "volume_cm3": 33.12,
           "dimensoes_mm": [
-            151.0,
-            60.0,
-            12.5
+            150.1,
+            55.0,
+            15.0
           ]
         },
         {
@@ -909,12 +909,12 @@
           "arestas_nao_manifold": 0,
           "arestas_abertas": 0,
           "vertices_soltos": 0,
-          "triangulos": 1388,
-          "volume_cm3": 26.29,
+          "triangulos": 1432,
+          "volume_cm3": 15.48,
           "dimensoes_mm": [
-            11.0,
-            42.0,
-            88.0
+            8.8,
+            38.0,
+            86.8
           ]
         },
         {
@@ -923,12 +923,12 @@
           "arestas_nao_manifold": 0,
           "arestas_abertas": 0,
           "vertices_soltos": 0,
-          "triangulos": 1380,
-          "volume_cm3": 36.94,
+          "triangulos": 1424,
+          "volume_cm3": 21.39,
           "dimensoes_mm": [
-            11.0,
-            56.0,
-            88.0
+            8.8,
+            51.0,
+            86.8
           ]
         },
         {
@@ -937,60 +937,60 @@
           "arestas_nao_manifold": 0,
           "arestas_abertas": 0,
           "vertices_soltos": 0,
-          "triangulos": 1516,
-          "volume_cm3": 39.07,
+          "triangulos": 1560,
+          "volume_cm3": 26.52,
           "dimensoes_mm": [
-            151.0,
-            47.0,
-            9.0
+            150.1,
+            43.0,
+            7.0
           ]
         }
       ],
       "stls": {
         "base_inferior.stl": {
-          "triangulos": 1984,
+          "triangulos": 2252,
           "dimensoes_mm": [
-            151.0,
-            60.0,
-            12.5
+            150.1,
+            55.0,
+            15.0
           ],
-          "tamanho_kb": 97.0
+          "tamanho_kb": 110.0
         },
         "coluna_esquerda_portas.stl": {
-          "triangulos": 1388,
+          "triangulos": 1432,
           "dimensoes_mm": [
-            88.0,
-            42.0,
-            11.0
+            86.8,
+            38.0,
+            8.8
           ],
-          "tamanho_kb": 67.9
+          "tamanho_kb": 70.0
         },
         "coluna_direita_grip.stl": {
-          "triangulos": 1380,
+          "triangulos": 1424,
           "dimensoes_mm": [
-            88.0,
-            56.0,
-            11.0
+            86.8,
+            51.0,
+            8.8
           ],
-          "tamanho_kb": 67.5
+          "tamanho_kb": 69.6
         },
         "tampa_superior.stl": {
-          "triangulos": 1516,
+          "triangulos": 1560,
           "dimensoes_mm": [
-            151.0,
-            47.0,
-            9.0
+            150.1,
+            43.0,
+            7.0
           ],
-          "tamanho_kb": 74.1
+          "tamanho_kb": 76.3
         },
         "conjunto_montado_referencia.stl": {
-          "triangulos": 6268,
+          "triangulos": 6668,
           "dimensoes_mm": [
-            151.0,
-            60.0,
-            105.0
+            150.1,
+            55.0,
+            99.5
           ],
-          "tamanho_kb": 306.1
+          "tamanho_kb": 325.7
         }
       }
     }

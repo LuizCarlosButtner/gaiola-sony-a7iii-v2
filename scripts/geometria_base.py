@@ -1,8 +1,7 @@
-"""Construtores geométricos paramétricos em bmesh para a gaiola Sony Alpha A7 III.
+"""Construtores geométricos paramétricos refinados (v2 esguia) para Sony A7 III e A7 IV.
 
 Todas as funções, variáveis e comentários seguem estritamente o idioma Português (PT-BR).
-Utiliza o solver booleano MANIFOLD do Blender 4.5 LTS com fallback automático para EXACT
-caso alguma malha apresente arestas não-manifold.
+Utiliza o solver booleano MANIFOLD do Blender 4.5 LTS com fallback automático para EXACT.
 """
 
 import math
@@ -84,7 +83,6 @@ def arredondar_poligono_2d(pontos_2d, raios_cantos, segmentos_arco=8):
             ang = ang1 + delta * frac
             contorno.append((centro.x + raio * math.cos(ang), centro.y + raio * math.sin(ang)))
 
-    # Remove pontos duplicados muito próximos para evitar faces degeneradas
     limpo = []
     for pt in contorno:
         if not limpo or math.hypot(pt[0] - limpo[-1][0], pt[1] - limpo[-1][1]) > 1e-3:
@@ -210,11 +208,7 @@ def criar_rasgo_oblongo_z(nome, centro_x, centro_y, comprimento_x, largura_y, z_
 
 
 def criar_bolso_porca_sextavada(nome, x, y, z_centro, largura_entre_faces, altura, direcao_entrada_y, y_saida_externa):
-    """Cria alojamento lateral para porca sextavada com ranhura de inserção saindo em Y.
-
-    As faces planas paralelas ao eixo X travam a porca contra rotação.
-    O fundo hexagonal em V encosta a porca exatamente sobre o eixo do parafuso.
-    """
+    """Cria alojamento lateral para porca sextavada com ranhura de inserção saindo em Y."""
     meia_largura = largura_entre_faces / 2.0
     raio_vertice = largura_entre_faces / math.sqrt(3.0)
     z_min = z_centro - altura / 2.0
@@ -280,7 +274,7 @@ def validar_malha_estanque(objeto):
 
 
 def _contar_nao_manifold(objeto):
-    """Conta rapidamente arestas não-manifold e abertas sem montar relatório completo."""
+    """Conta rapidamente arestas não-manifold e abertas."""
     malha_bm = bmesh.new()
     malha_bm.from_mesh(objeto.data)
     ruins = sum(1 for a in malha_bm.edges if (not a.is_manifold) or a.is_boundary)
@@ -304,7 +298,6 @@ def aplicar_booleano(objeto_alvo, objeto_ferramenta, operacao="DIFFERENCE"):
     bpy.ops.object.modifier_apply(modifier=modificador.name)
 
     if _contar_nao_manifold(objeto_alvo) > 0:
-        # Tenta novamente com solver EXACT preservando o backup original
         malha_ruim = objeto_alvo.data
         objeto_alvo.data = malha_backup
         if malha_ruim.users == 0:
@@ -333,6 +326,26 @@ def recortar_objetos(objeto_alvo, lista_ferramentas):
         aplicar_booleano(objeto_alvo, ferramenta, operacao="DIFFERENCE")
 
 
+def _deslocamento_flange_junta(tipo_junta):
+    """Retorna o deslocamento lateral do parafuso/flange quando usa porca sextavada."""
+    if tipo_junta is None:
+        return 0.0, 0.0
+    flange = par.ESPECIFICACOES_JUNTA[tipo_junta]["flange_externo_x"]
+    return flange, flange / 2.0
+
+
+def _criar_flange_local_junta(nome, lado_direito, y_min, y_max, z_min, z_max, flange):
+    """Cria reforço externo discreto e chanfrado na região da porca sextavada."""
+    if lado_direito:
+        x_in = par.X_EXTERNO_DIR - 0.5
+        x_out = par.X_EXTERNO_DIR + flange
+    else:
+        x_in = par.X_EXTERNO_ESQ + 0.5
+        x_out = par.X_EXTERNO_ESQ - flange
+    pontos = [(min(x_in, x_out), y_min), (max(x_in, x_out), y_min), (max(x_in, x_out), y_max), (min(x_in, x_out), y_max)]
+    return criar_prisma_poligono_arredondado(nome, pontos, [0.0, 0.0, 0.0, 0.0], z_min, z_max, segmentos_arco=2)
+
+
 def criar_espiga_alinhamento(nome, espec_encaixe, z_base, apontar_cima=True, chanfrada=False):
     """Cria espiga retangular (encaixe macho) para alinhamento entre partes modulares."""
     cx = espec_encaixe["x"]
@@ -342,22 +355,17 @@ def criar_espiga_alinhamento(nome, espec_encaixe, z_base, apontar_cima=True, cha
     alt = espec_encaixe["altura_z"]
     penetracao = 0.5
 
-    if apontar_cima:
-        z_in = z_base - penetracao
-        z_out = z_base + alt
-    else:
-        z_in = z_base + penetracao
-        z_out = z_base - alt
+    z_in = (z_base - penetracao) if apontar_cima else (z_base + penetracao)
+    z_out = (z_base + alt) if apontar_cima else (z_base - alt)
 
     if not chanfrada:
         return criar_retangulo_arredondado_xy(
-            nome, cx - lx, cx + lx, cy - ly, cy + ly, 0.8, min(z_in, z_out), max(z_in, z_out), segmentos_arco=4
+            nome, cx - lx, cx + lx, cy - ly, cy + ly, 0.6, min(z_in, z_out), max(z_in, z_out), segmentos_arco=4
         )
 
-    # Espiga com chanfro suave na ponta e na base X para facilitar encaixe e impressão
     z0, z1 = min(z_in, z_out), max(z_in, z_out)
     malha_bm = bmesh.new()
-    reducao = 0.35
+    reducao = 0.3
     verts_base = [
         malha_bm.verts.new((cx - lx, cy - ly, z0)),
         malha_bm.verts.new((cx + lx, cy - ly, z0)),
@@ -385,22 +393,18 @@ def criar_cavidade_encaixe(nome, espec_encaixe, z_junta, apontar_cima=True):
     folga = par.FOLGA_ENCAIXE
     lx = espec_encaixe["largura_x"] / 2.0 + folga
     ly = espec_encaixe["comprimento_y"] / 2.0 + folga
-    profundidade = espec_encaixe["altura_z"] + 0.45
+    profundidade = espec_encaixe["altura_z"] + 0.4
 
-    if apontar_cima:
-        z_min = z_junta - 0.5
-        z_max = z_junta + profundidade
-    else:
-        z_min = z_junta - profundidade
-        z_max = z_junta + 0.5
+    z_min = (z_junta - 0.5) if apontar_cima else (z_junta - profundidade)
+    z_max = (z_junta + profundidade) if apontar_cima else (z_junta + 0.5)
 
     return criar_retangulo_arredondado_xy(
-        nome, cx - lx, cx + lx, cy - ly, cy + ly, 0.8 + folga * 0.5, z_min, z_max, segmentos_arco=4
+        nome, cx - lx, cx + lx, cy - ly, cy + ly, 0.6 + folga * 0.5, z_min, z_max, segmentos_arco=4
     )
 
 
 def criar_sapata_fria_iso518():
-    """Cria sapata fria (Cold Shoe ISO 518) otimizada para impressão FDM na aba direita."""
+    """Cria sapata fria (Cold Shoe ISO 518) baixa e integrada na aba direita superior."""
     cx = par.SAPATA_CENTRO_X
     cy = par.SAPATA_CENTRO_Y
     comp = par.SAPATA_COMPRIMENTO
@@ -416,7 +420,6 @@ def criar_sapata_fria_iso518():
     z_teto_canal = z_piso_canal + par.SAPATA_ALTURA_CANAL
     z_topo = z_teto_canal + par.SAPATA_ESPESSURA_ABA
 
-    # Perfil em C visto de trás (-Y): aberto para -Y, trilho interno para sapata padrão
     pontos_xz = [
         (cx - meia_ext, z_base_in),
         (cx + meia_ext, z_base_in),
@@ -443,6 +446,37 @@ def criar_sapata_fria_iso518():
     )
     aplicar_booleano(corpo_sapata, batente, operacao="UNION")
     return corpo_sapata
+
+
+def _criar_aba_frontal_anti_giro():
+    """Cria a 'mini sacada' frontal na base inferior abaixo da baioneta da lente."""
+    z_in = par.Z_BASE_SUP - 0.6
+    z_alta = par.Z_BASE_SUP + par.ABA_FRONTAL_ALTURA_LATERAL
+    z_baixa = par.Z_BASE_SUP + par.ABA_FRONTAL_ALTURA_CENTRO
+    x_min = par.ABA_FRONTAL_X_MIN
+    x_max = par.ABA_FRONTAL_X_MAX
+
+    pontos_xz = [
+        (x_min, z_in),
+        (x_max, z_in),
+        (x_max, z_alta - 1.5),
+        (x_max - 4.0, z_alta),
+        (2.0, z_alta),
+        (-2.0, z_baixa),
+        (-18.0, z_baixa),
+        (-22.0, z_alta),
+        (x_min + 4.0, z_alta),
+        (x_min, z_alta - 1.5),
+    ]
+    raios = [0.0, 0.0, 1.0, 2.0, 3.0, 4.0, 4.0, 3.0, 2.0, 1.0]
+    return criar_prisma_perfil_xz(
+        "Aba_Frontal_AntiGiro",
+        pontos_xz,
+        raios,
+        par.ABA_FRONTAL_Y_MIN,
+        par.ABA_FRONTAL_Y_MAX,
+        segmentos_arco=6,
+    )
 
 
 def _aplicar_furo_inferior_quarto(objeto_base):
@@ -472,7 +506,7 @@ def _aplicar_furo_inferior_quarto(objeto_base):
 
 
 def construir_base_inferior(com_furos, tipo_junta, modo_inteirico):
-    """Constrói a placa base inferior com recorte da bateria, alívio esquerdo e ressalto traseiro."""
+    """Constrói a placa base fina com aba frontal anti-giro, recorte da bateria e alívio."""
     contorno_base = [
         (par.X_EXTERNO_ESQ, par.Y_TRASEIRO),
         (par.X_EXTERNO_DIR, par.Y_TRASEIRO),
@@ -486,45 +520,51 @@ def construir_base_inferior(com_furos, tipo_junta, modo_inteirico):
         "Base_Inferior", contorno_base, raios_base, par.Z_BASE_INF, par.Z_BASE_SUP, segmentos_arco=8
     )
 
-    # Ressalto traseiro anti-giro (penetra 0.5 mm na base para união perfeita)
-    ressalto = criar_retangulo_arredondado_xy(
+    aba_frontal = _criar_aba_frontal_anti_giro()
+    ressalto_traseiro = criar_retangulo_arredondado_xy(
         "Ressalto_Traseiro_Base",
         par.RESSALTO_TRASEIRO_X_MIN,
         par.RESSALTO_TRASEIRO_X_MAX,
         par.Y_TRASEIRO,
         par.RESSALTO_TRASEIRO_Y_MAX,
-        1.2,
+        1.0,
         par.Z_BASE_SUP - 0.5,
         par.Z_BASE_SUP + par.RESSALTO_TRASEIRO_ALTURA,
         segmentos_arco=4,
     )
-    aplicar_booleano(base, ressalto, operacao="UNION")
+    unir_objetos(base, [aba_frontal, ressalto_traseiro])
 
-    # Recorte amplo da porta da bateria (NP-FZ100) e recorte esquerdo de alívio
     cortes = [
         criar_retangulo_arredondado_xy(
-            "Corte_Porta_Bateria", 16.0, 58.0, -13.0, 31.0, 4.0, par.Z_BASE_INF - 1.0, par.Z_BASE_SUP + 1.0
+            "Corte_Porta_Bateria", 16.0, 59.0, -12.0, 29.0, 4.0, par.Z_BASE_INF - 1.0, par.Z_BASE_SUP + 1.0
         ),
         criar_retangulo_arredondado_xy(
-            "Corte_Alivio_Esquerdo", -56.0, -30.0, -13.0, 13.0, 4.0, par.Z_BASE_INF - 1.0, par.Z_BASE_SUP + 1.0
+            "Corte_Alivio_Esquerdo", -57.0, -30.0, -12.0, 12.0, 4.0, par.Z_BASE_INF - 1.0, par.Z_BASE_SUP + 1.0
         ),
     ]
 
     if not modo_inteirico and tipo_junta is not None:
         esp = par.ESPECIFICACOES_JUNTA[tipo_junta]
-        # Espigas de alinhamento no topo da base (+Z)
+        flange, desloc_x = _deslocamento_flange_junta(tipo_junta)
+        if flange > 0.0:
+            flanges = [
+                _criar_flange_local_junta("Flange_Base_Esq", False, par.Y_TRASEIRO, par.Y_FRONTAL_CORPO, par.Z_BASE_INF, par.Z_BASE_SUP, flange),
+                _criar_flange_local_junta("Flange_Base_Dir", True, par.Y_TRASEIRO, par.Y_FRONTAL_COLUNA_DIR_BASE, par.Z_BASE_INF, par.Z_BASE_SUP, flange),
+            ]
+            unir_objetos(base, flanges)
+
         espigas = [
             criar_espiga_alinhamento("Espiga_Base_Esq", par.ENCAIXE_ESQ_INF, par.Z_BASE_SUP, apontar_cima=True),
             criar_espiga_alinhamento("Espiga_Base_Dir", par.ENCAIXE_DIR_INF, par.Z_BASE_SUP, apontar_cima=True),
         ]
         unir_objetos(base, espigas)
 
-        # 4 furos passantes com escareado inferior para fixar as duas colunas
         for idx, pf in enumerate(par.PARAFUSOS_COLUNA_ESQ_INF + par.PARAFUSOS_COLUNA_DIR_INF):
+            px = pf["x"] + (desloc_x if pf["x"] > 0 else -desloc_x)
             cortes.append(
                 criar_cilindro_corte(
                     f"Corte_Passante_Base_{idx}",
-                    (pf["x"], pf["y"], (par.Z_BASE_INF + par.Z_BASE_SUP) / 2.0),
+                    (px, pf["y"], (par.Z_BASE_INF + par.Z_BASE_SUP) / 2.0),
                     esp["diametro_passante"],
                     par.ESPESSURA_BASE + 2.0,
                     eixo="Z",
@@ -533,7 +573,7 @@ def construir_base_inferior(com_furos, tipo_junta, modo_inteirico):
             cortes.append(
                 criar_cilindro_corte(
                     f"Corte_Escareado_Base_{idx}",
-                    (pf["x"], pf["y"], (par.Z_BASE_INF - 1.0 + esp["profundidade_escareado"]) / 2.0),
+                    (px, pf["y"], (par.Z_BASE_INF - 1.0 + esp["profundidade_escareado"]) / 2.0),
                     esp["diametro_escareado"],
                     esp["profundidade_escareado"] + 1.0,
                     eixo="Z",
@@ -551,7 +591,7 @@ def construir_base_inferior(com_furos, tipo_junta, modo_inteirico):
 
 
 def _aplicar_furos_m5_base(objeto_base):
-    """Aplica furos M5 verticais e frontais da placa base."""
+    """Aplica furos M5 verticais na base e os 2 furos frontais na aba anti-giro."""
     cortes = []
     for idx, (fx, fy) in enumerate(par.FUROS_M5_BASE_VERTICAIS):
         cortes.append(
@@ -567,32 +607,49 @@ def _aplicar_furos_m5_base(objeto_base):
         cortes.append(
             criar_cilindro_corte(
                 f"Corte_M5_Base_F_{idx}",
-                (fx, par.Y_FRONTAL_CORPO - 2.5, fz),
+                (fx, (par.ABA_FRONTAL_Y_MIN + par.ABA_FRONTAL_Y_MAX) / 2.0, fz),
                 par.DIAMETRO_FURO_M5,
-                7.0,
+                6.0,
                 eixo="Y",
             )
         )
     recortar_objetos(objeto_base, cortes)
 
 
-def _aplicar_junta_na_coluna(objeto_coluna, parafusos, z_junta, eh_inferior, tipo_junta):
-    """Aplica furos piloto (rosca direta) ou furos + bolsos laterais de porca na coluna."""
+def _aplicar_junta_na_coluna(objeto_coluna, parafusos, z_junta, eh_inferior, tipo_junta, lado_direito):
+    """Aplica furos piloto (rosca direta) ou furos + bolsos de porca no flange local da coluna."""
     esp = par.ESPECIFICACOES_JUNTA[tipo_junta]
+    flange, desloc_x = _deslocamento_flange_junta(tipo_junta)
     cortes = []
 
+    if flange > 0.0:
+        z_fl_min = z_junta if eh_inferior else (z_junta - 13.5)
+        z_fl_max = (z_junta + 13.5) if eh_inferior else z_junta
+        y_min_fl = par.Y_TRASEIRO
+        if lado_direito:
+            y_max_fl = par.Y_FRONTAL_COLUNA_DIR_BASE if eh_inferior else par.Y_FRONTAL_COLUNA_DIR_TOPO
+        else:
+            y_max_fl = par.Y_FRONTAL_CORPO
+        flange_obj = _criar_flange_local_junta(
+            f"Flange_Col_{'Dir' if lado_direito else 'Esq'}_{'Inf' if eh_inferior else 'Sup'}",
+            lado_direito,
+            y_min_fl,
+            y_max_fl,
+            z_fl_min,
+            z_fl_max,
+            flange,
+        )
+        aplicar_booleano(objeto_coluna, flange_obj, operacao="UNION")
+
     for idx, pf in enumerate(parafusos):
-        px, py = pf["x"], pf["y"]
+        px = pf["x"] + (desloc_x if pf["x"] > 0 else -desloc_x)
+        py = pf["y"]
         dir_y = pf["direcao_entrada_y"]
 
         if esp["modo_fixacao"] == "rosca_direta":
             prof = esp["profundidade_piloto"]
-            if eh_inferior:
-                z_min = z_junta - 1.0
-                z_max = z_junta + prof
-            else:
-                z_min = z_junta - prof
-                z_max = z_junta + 1.0
+            z_min = (z_junta - 1.0) if eh_inferior else (z_junta - prof)
+            z_max = (z_junta + prof) if eh_inferior else (z_junta + 1.0)
             cortes.append(
                 criar_cilindro_corte(
                     f"Corte_Piloto_{idx}",
@@ -605,7 +662,7 @@ def _aplicar_junta_na_coluna(objeto_coluna, parafusos, z_junta, eh_inferior, tip
         else:
             dist = esp["distancia_porca_junta"]
             z_porca = (z_junta + dist) if eh_inferior else (z_junta - dist)
-            passagem_extra = 4.0
+            passagem_extra = 3.5
             if eh_inferior:
                 z_min = z_junta - 1.0
                 z_max = z_porca + esp["altura_porca"] / 2.0 + passagem_extra
@@ -622,8 +679,8 @@ def _aplicar_junta_na_coluna(objeto_coluna, parafusos, z_junta, eh_inferior, tip
                     eixo="Z",
                 )
             )
-            y_saida = (par.Y_FRONTAL_COLUNA_DIR_BASE + 2.0) if (px > 0 and eh_inferior and dir_y > 0) else (
-                (par.Y_FRONTAL_COLUNA_DIR_TOPO + 2.0) if (px > 0 and not eh_inferior and dir_y > 0) else (
+            y_saida = (par.Y_FRONTAL_COLUNA_DIR_BASE + 2.0) if (lado_direito and eh_inferior and dir_y > 0) else (
+                (par.Y_FRONTAL_COLUNA_DIR_TOPO + 2.0) if (lado_direito and not eh_inferior and dir_y > 0) else (
                     (par.Y_FRONTAL_CORPO + 2.0) if dir_y > 0 else (par.Y_TRASEIRO - 2.0)
                 )
             )
@@ -644,7 +701,7 @@ def _aplicar_junta_na_coluna(objeto_coluna, parafusos, z_junta, eh_inferior, tip
 
 
 def construir_coluna_esquerda(com_furos, tipo_junta, modo_inteirico):
-    """Constrói a coluna esquerda com janela ampla de acesso às portas HDMI/USB/Mic."""
+    """Constrói a coluna esquerda esguia (6.8 mm) com janela ampla de portas."""
     z_min = par.Z_BASE_SUP - (0.3 if modo_inteirico else 0.0)
     z_max = par.Z_TAMPA_INF + (0.3 if modo_inteirico else 0.0)
     perfil_yz = [
@@ -653,20 +710,18 @@ def construir_coluna_esquerda(com_furos, tipo_junta, modo_inteirico):
         (par.Y_FRONTAL_CORPO, z_max),
         (par.Y_TRASEIRO, z_max),
     ]
-    raios = [0.0, 0.0, 0.0, 0.0] if not modo_inteirico else [0.0, 0.0, 0.0, 0.0]
     coluna = criar_prisma_perfil_yz(
         "Coluna_Esquerda_Portas",
         perfil_yz,
-        raios,
+        [0.0, 0.0, 0.0, 0.0],
         par.X_EXTERNO_ESQ,
         par.X_INTERNO_ESQ,
         segmentos_arco=6,
     )
 
-    # Janela de portas HDMI / USB-C / Microfone / Fone
     janela = criar_prisma_perfil_yz(
         "Corte_Janela_Portas",
-        [(-15.0, 25.0), (6.0, 25.0), (6.0, 79.0), (-15.0, 79.0)],
+        [(-14.0, 22.0), (6.5, 22.0), (6.5, 77.0), (-14.0, 77.0)],
         4.0,
         par.X_EXTERNO_ESQ - 1.0,
         par.X_INTERNO_ESQ + 1.0,
@@ -675,20 +730,18 @@ def construir_coluna_esquerda(com_furos, tipo_junta, modo_inteirico):
     aplicar_booleano(coluna, janela, operacao="DIFFERENCE")
 
     if not modo_inteirico and tipo_junta is not None:
-        # Espiga superior apontando para cima (+Z) com chanfro leve
         espiga_sup = criar_espiga_alinhamento(
             "Espiga_ColEsq_Sup", par.ENCAIXE_ESQ_SUP, par.Z_TAMPA_INF, apontar_cima=True, chanfrada=True
         )
         aplicar_booleano(coluna, espiga_sup, operacao="UNION")
 
-        # Cavidade inferior para receber espiga da base
         cavidade_inf = criar_cavidade_encaixe(
             "Cavidade_ColEsq_Inf", par.ENCAIXE_ESQ_INF, par.Z_BASE_SUP, apontar_cima=True
         )
         aplicar_booleano(coluna, cavidade_inf, operacao="DIFFERENCE")
 
-        _aplicar_junta_na_coluna(coluna, par.PARAFUSOS_COLUNA_ESQ_INF, par.Z_BASE_SUP, True, tipo_junta)
-        _aplicar_junta_na_coluna(coluna, par.PARAFUSOS_COLUNA_ESQ_SUP, par.Z_TAMPA_INF, False, tipo_junta)
+        _aplicar_junta_na_coluna(coluna, par.PARAFUSOS_COLUNA_ESQ_INF, par.Z_BASE_SUP, True, tipo_junta, False)
+        _aplicar_junta_na_coluna(coluna, par.PARAFUSOS_COLUNA_ESQ_SUP, par.Z_TAMPA_INF, False, tipo_junta, False)
 
     if not modo_inteirico and com_furos:
         _aplicar_furos_m5_coluna_esquerda(coluna)
@@ -697,7 +750,7 @@ def construir_coluna_esquerda(com_furos, tipo_junta, modo_inteirico):
 
 
 def _aplicar_furos_m5_coluna_esquerda(objeto_coluna):
-    """Aplica furos M5 laterais da coluna esquerda (pilar dianteiro e faixa inferior)."""
+    """Aplica furos M5 laterais da coluna esquerda."""
     cortes = []
     for idx, (fy, fz) in enumerate(par.FUROS_M5_COLUNA_ESQ_PILAR + par.FUROS_M5_COLUNA_ESQ_EXTRA):
         cortes.append(
@@ -705,7 +758,7 @@ def _aplicar_furos_m5_coluna_esquerda(objeto_coluna):
                 f"Corte_M5_ColEsq_{idx}",
                 (par.X_CENTRO_COLUNA_ESQ, fy, fz),
                 par.DIAMETRO_FURO_M5,
-                par.ESPESSURA_COLUNA + 2.0,
+                par.ESPESSURA_COLUNA + 10.0,
                 eixo="X",
             )
         )
@@ -713,16 +766,16 @@ def _aplicar_furos_m5_coluna_esquerda(objeto_coluna):
 
 
 def construir_coluna_direita(com_furos, tipo_junta, modo_inteirico):
-    """Constrói a coluna direita com recorte côncavo ergonômico para o grip da câmera."""
+    """Constrói a coluna direita esguia (6.8 mm) contornando o grip da câmera."""
     z_min = par.Z_BASE_SUP - (0.3 if modo_inteirico else 0.0)
     z_max = par.Z_TAMPA_INF + (0.3 if modo_inteirico else 0.0)
     perfil_yz = [
         (par.Y_TRASEIRO, z_min),
         (par.Y_FRONTAL_COLUNA_DIR_BASE, z_min),
-        (par.Y_FRONTAL_COLUNA_DIR_BASE, 34.0),
-        (9.0, 44.0),
-        (9.0, 70.0),
-        (par.Y_FRONTAL_COLUNA_DIR_TOPO, 78.0),
+        (par.Y_FRONTAL_COLUNA_DIR_BASE, 31.0),
+        (5.0, 42.0),
+        (5.0, 68.0),
+        (par.Y_FRONTAL_COLUNA_DIR_TOPO, 76.0),
         (par.Y_FRONTAL_COLUNA_DIR_TOPO, z_max),
         (par.Y_TRASEIRO, z_max),
     ]
@@ -747,8 +800,8 @@ def construir_coluna_direita(com_furos, tipo_junta, modo_inteirico):
         )
         aplicar_booleano(coluna, cavidade_inf, operacao="DIFFERENCE")
 
-        _aplicar_junta_na_coluna(coluna, par.PARAFUSOS_COLUNA_DIR_INF, par.Z_BASE_SUP, True, tipo_junta)
-        _aplicar_junta_na_coluna(coluna, par.PARAFUSOS_COLUNA_DIR_SUP, par.Z_TAMPA_INF, False, tipo_junta)
+        _aplicar_junta_na_coluna(coluna, par.PARAFUSOS_COLUNA_DIR_INF, par.Z_BASE_SUP, True, tipo_junta, True)
+        _aplicar_junta_na_coluna(coluna, par.PARAFUSOS_COLUNA_DIR_SUP, par.Z_TAMPA_INF, False, tipo_junta, True)
 
     if not modo_inteirico and com_furos:
         _aplicar_furos_m5_coluna_direita(coluna)
@@ -757,7 +810,7 @@ def construir_coluna_direita(com_furos, tipo_junta, modo_inteirico):
 
 
 def _aplicar_furos_m5_coluna_direita(objeto_coluna):
-    """Aplica furos M5 na base larga e na coluna central do lado do grip."""
+    """Aplica furos M5 na base larga e na haste central da coluna direita."""
     cortes = []
     for idx, (fy, fz) in enumerate(par.FUROS_M5_COLUNA_DIR_GRADE + par.FUROS_M5_COLUNA_DIR_MEIO):
         cortes.append(
@@ -765,7 +818,7 @@ def _aplicar_furos_m5_coluna_direita(objeto_coluna):
                 f"Corte_M5_ColDir_{idx}",
                 (par.X_CENTRO_COLUNA_DIR, fy, fz),
                 par.DIAMETRO_FURO_M5,
-                par.ESPESSURA_COLUNA + 2.0,
+                par.ESPESSURA_COLUNA + 10.0,
                 eixo="X",
             )
         )
@@ -773,20 +826,20 @@ def _aplicar_furos_m5_coluna_direita(objeto_coluna):
 
 
 def construir_tampa_superior(com_furos, tipo_junta, modo_inteirico):
-    """Constrói a tampa superior em ponte U deixando EVF, hot shoe e disparador livres."""
+    """Constrói a tampa superior fina (7.0 mm) em ponte U deixando EVF e dial livres."""
     contorno_tampa = [
         (par.X_EXTERNO_ESQ, par.Y_TRASEIRO),
-        (-50.0, par.Y_TRASEIRO),
-        (-50.0, 4.0),
-        (32.0, 4.0),
+        (-48.0, par.Y_TRASEIRO),
+        (-48.0, 5.0),
+        (32.0, 5.0),
         (32.0, par.Y_TRASEIRO),
         (par.X_EXTERNO_DIR, par.Y_TRASEIRO),
-        (par.X_EXTERNO_DIR, 15.0),
-        (32.0, 15.0),
-        (32.0, 26.0),
-        (-50.0, 26.0),
-        (-50.0, 21.0),
-        (par.X_EXTERNO_ESQ, 21.0),
+        (par.X_EXTERNO_DIR, par.Y_FRONTAL_COLUNA_DIR_TOPO),
+        (32.0, par.Y_FRONTAL_COLUNA_DIR_TOPO),
+        (32.0, 24.0),
+        (-48.0, 24.0),
+        (-48.0, par.Y_FRONTAL_CORPO),
+        (par.X_EXTERNO_ESQ, par.Y_FRONTAL_CORPO),
     ]
     raios_tampa = [0.0, 3.0, 4.0, 4.0, 3.0, 0.0, 0.0, 3.0, 4.0, 4.0, 2.0, 0.0]
     tampa = criar_prisma_poligono_arredondado(
@@ -794,16 +847,25 @@ def construir_tampa_superior(com_furos, tipo_junta, modo_inteirico):
     )
 
     if not modo_inteirico and tipo_junta is not None:
+        flange, desloc_x = _deslocamento_flange_junta(tipo_junta)
+        if flange > 0.0:
+            flanges = [
+                _criar_flange_local_junta("Flange_Tampa_Esq", False, par.Y_TRASEIRO, par.Y_FRONTAL_CORPO, par.Z_TAMPA_INF, par.Z_TAMPA_SUP, flange),
+                _criar_flange_local_junta("Flange_Tampa_Dir", True, par.Y_TRASEIRO, par.Y_FRONTAL_COLUNA_DIR_TOPO, par.Z_TAMPA_INF, par.Z_TAMPA_SUP, flange),
+            ]
+            unir_objetos(tampa, flanges)
+
         cortes = [
             criar_cavidade_encaixe("Cavidade_Tampa_Esq", par.ENCAIXE_ESQ_SUP, par.Z_TAMPA_INF, apontar_cima=True),
             criar_cavidade_encaixe("Cavidade_Tampa_Dir", par.ENCAIXE_DIR_SUP, par.Z_TAMPA_INF, apontar_cima=True),
         ]
         esp = par.ESPECIFICACOES_JUNTA[tipo_junta]
         for idx, pf in enumerate(par.PARAFUSOS_COLUNA_ESQ_SUP + par.PARAFUSOS_COLUNA_DIR_SUP):
+            px = pf["x"] + (desloc_x if pf["x"] > 0 else -desloc_x)
             cortes.append(
                 criar_cilindro_corte(
                     f"Corte_Passante_Tampa_{idx}",
-                    (pf["x"], pf["y"], (par.Z_TAMPA_INF + par.Z_TAMPA_SUP) / 2.0),
+                    (px, pf["y"], (par.Z_TAMPA_INF + par.Z_TAMPA_SUP) / 2.0),
                     esp["diametro_passante"],
                     par.ESPESSURA_TAMPA + 2.0,
                     eixo="Z",
@@ -814,7 +876,7 @@ def construir_tampa_superior(com_furos, tipo_junta, modo_inteirico):
             cortes.append(
                 criar_cilindro_corte(
                     f"Corte_Escareado_Tampa_{idx}",
-                    (pf["x"], pf["y"], (z_esc_min + z_esc_max) / 2.0),
+                    (px, pf["y"], (z_esc_min + z_esc_max) / 2.0),
                     esp["diametro_escareado"],
                     z_esc_max - z_esc_min,
                     eixo="Z",
@@ -830,12 +892,10 @@ def construir_tampa_superior(com_furos, tipo_junta, modo_inteirico):
 
 def _aplicar_furos_e_sapata_tampa(objeto_tampa):
     """Aplica handle central 3/8"+ARRI, furos M5 frontais/superiores e sapata fria ISO 518."""
-    # Adiciona sapata fria antes dos furos para manter união limpa
     sapata = criar_sapata_fria_iso518()
     aplicar_booleano(objeto_tampa, sapata, operacao="UNION")
 
     cortes = []
-    # Furo central 3/8"-16 do handle (mantido no tamanho original!)
     cortes.append(
         criar_cilindro_corte(
             "Corte_Handle_3_8",
@@ -845,7 +905,6 @@ def _aplicar_furos_e_sapata_tampa(objeto_tampa):
             eixo="Z",
         )
     )
-    # 2 furos guia anti-giro ARRI (espaçamento 15 mm centro-a-centro)
     for lado, sinal in [("Esq", -1.0), ("Dir", 1.0)]:
         z_ini = par.Z_TAMPA_SUP - par.PROFUNDIDADE_PINO_ARRI
         z_fim = par.Z_TAMPA_SUP + 1.0
@@ -863,11 +922,10 @@ def _aplicar_furos_e_sapata_tampa(objeto_tampa):
             )
         )
 
-    # 5 furos M5 horizontais na testa frontal (profundidade controlada para não invadir o handle)
     prof_f = par.PROFUNDIDADE_M5_TAMPA_FRONTAL
     for idx, (fx, fz) in enumerate(par.FUROS_M5_TAMPA_FRONTAIS):
-        y_ini = 26.0 - prof_f
-        y_fim = 27.0
+        y_ini = 24.0 - prof_f
+        y_fim = 25.0
         cortes.append(
             criar_cilindro_corte(
                 f"Corte_M5_Tampa_F_{idx}",
@@ -878,7 +936,6 @@ def _aplicar_furos_e_sapata_tampa(objeto_tampa):
             )
         )
 
-    # Furos M5 verticais no topo da ponte e aba esquerda
     for idx, (fx, fy) in enumerate(par.FUROS_M5_TAMPA_VERTICAIS):
         cortes.append(
             criar_cilindro_corte(
@@ -894,7 +951,7 @@ def _aplicar_furos_e_sapata_tampa(objeto_tampa):
 
 
 def construir_gaiola_inteirica(com_furos):
-    """Constrói a gaiola em peça única inteiriça (4 partes fundidas antes das furações)."""
+    """Constrói a gaiola em peça única inteiriça esguia (4 partes fundidas)."""
     base = construir_base_inferior(com_furos=False, tipo_junta=None, modo_inteirico=True)
     col_esq = construir_coluna_esquerda(com_furos=False, tipo_junta=None, modo_inteirico=True)
     col_dir = construir_coluna_direita(com_furos=False, tipo_junta=None, modo_inteirico=True)
@@ -914,33 +971,28 @@ def construir_gaiola_inteirica(com_furos):
 
 
 def construir_camera_referencia_a7iii(colecao):
-    """Cria envelope geométrico 1:1 simplificado da Sony Alpha A7 III para inspeção de folgas."""
+    """Cria envelope 1:1 da Sony A7 III/IV posicionado atrás da aba frontal anti-giro."""
     objetos = []
-    # Corpo principal (126.9 mm largura × 41 mm profundidade × 81 mm altura sobre a base)
     corpo = criar_retangulo_arredondado_xy(
-        "Ref_Corpo_A7III", -63.45, 63.45, -18.0, 21.0, 4.0, par.Z_BASE_SUP + 0.5, par.Z_BASE_SUP + 78.0, colecao=colecao
+        "Ref_Corpo_Sony_A7", -65.65, 65.65, -16.5, 15.0, 4.0, par.Z_BASE_SUP + 0.5, par.Z_BASE_SUP + 78.0, colecao=colecao
     )
-    # Grip direito avançando até Y=+35 mm
     grip = criar_retangulo_arredondado_xy(
-        "Ref_Grip_A7III", 20.0, 63.0, 8.0, 35.0, 9.0, par.Z_BASE_SUP + 0.5, par.Z_BASE_SUP + 74.0, colecao=colecao
+        "Ref_Grip_Sony_A7", 20.0, 65.0, 6.0, 32.0, 9.0, par.Z_BASE_SUP + 0.5, par.Z_BASE_SUP + 74.0, colecao=colecao
     )
-    # Calombo do EVF e hot shoe da câmera (livre no vão traseiro da tampa!)
     evf = criar_retangulo_arredondado_xy(
-        "Ref_EVF_HotShoe_A7III", -30.0, 10.0, -24.0, 2.0, 4.0, par.Z_BASE_SUP + 77.0, par.Z_BASE_SUP + 95.6, colecao=colecao
+        "Ref_EVF_HotShoe_Sony_A7", -30.0, 10.0, -22.0, 3.0, 4.0, par.Z_BASE_SUP + 77.0, par.Z_BASE_SUP + 96.4, colecao=colecao
     )
-    # Baioneta frontal da lente Sony E-mount centrada no eixo óptico
     baioneta = criar_cilindro_corte(
-        "Ref_Baioneta_Lente_A7III",
-        (par.X_EIXO_OPTICO, 25.0, par.Z_BASE_SUP + 40.0),
+        "Ref_Baioneta_Lente_Sony_A7",
+        (par.X_EIXO_OPTICO, 20.0, par.Z_BASE_SUP + 40.0),
         46.1,
         10.0,
         eixo="Y",
         segmentos=36,
         colecao=colecao,
     )
-    # Indicação da porta da bateria no fundo
     bateria = criar_retangulo_arredondado_xy(
-        "Ref_Porta_Bateria_A7III", 21.0, 54.0, -9.0, 24.0, 2.0, par.Z_BASE_SUP - 0.5, par.Z_BASE_SUP + 2.0, colecao=colecao
+        "Ref_Porta_Bateria_Sony_A7", 21.0, 55.0, -9.0, 23.0, 2.0, par.Z_BASE_SUP - 0.5, par.Z_BASE_SUP + 2.0, colecao=colecao
     )
     objetos.extend([corpo, grip, evf, baioneta, bateria])
     return objetos
@@ -949,21 +1001,20 @@ def construir_camera_referencia_a7iii(colecao):
 def construir_ferragens_guia(tipo_junta, colecao):
     """Cria representação visual dos parafusos e porcas reais nas posições de montagem."""
     objetos = []
-    # Parafuso inferior 1/4"-20 (sempre presente como guia)
     paraf_quarto = criar_cilindro_corte(
         "Guia_Parafuso_1_4_Corpo",
-        (par.X_EIXO_OPTICO, par.Y_EIXO_TRIPE, 10.0),
+        (par.X_EIXO_OPTICO, par.Y_EIXO_TRIPE, 7.5),
         6.35,
-        10.0,
+        9.0,
         eixo="Z",
         segmentos=24,
         colecao=colecao,
     )
     cab_quarto = criar_cilindro_corte(
         "Guia_Parafuso_1_4_Cabeca",
-        (par.X_EIXO_OPTICO, par.Y_EIXO_TRIPE, 3.2),
+        (par.X_EIXO_OPTICO, par.Y_EIXO_TRIPE, 2.2),
         12.0,
-        4.2,
+        3.5,
         eixo="Z",
         segmentos=24,
         colecao=colecao,
@@ -974,13 +1025,15 @@ def construir_ferragens_guia(tipo_junta, colecao):
         return objetos
 
     esp = par.ESPECIFICACOES_JUNTA[tipo_junta]
+    _, desloc_x = _deslocamento_flange_junta(tipo_junta)
     grupos = [
         ("Inf", par.PARAFUSOS_COLUNA_ESQ_INF + par.PARAFUSOS_COLUNA_DIR_INF, par.Z_BASE_INF, par.Z_BASE_SUP, 1.0),
         ("Sup", par.PARAFUSOS_COLUNA_ESQ_SUP + par.PARAFUSOS_COLUNA_DIR_SUP, par.Z_TAMPA_SUP, par.Z_TAMPA_INF, -1.0),
     ]
     for rotulo, lista_pf, z_cabeca, z_junta, sentido in grupos:
         for idx, pf in enumerate(lista_pf):
-            px, py = pf["x"], pf["y"]
+            px = pf["x"] + (desloc_x if pf["x"] > 0 else -desloc_x)
+            py = pf["y"]
             z_haste_fim = z_cabeca + sentido * (esp["comprimento_parafuso"] + esp["profundidade_escareado"] * 0.5)
             haste = criar_cilindro_corte(
                 f"Guia_Parafuso_{rotulo}_{idx}",
@@ -1049,8 +1102,8 @@ def criar_copias_mesa_impressao(lista_pecas_montadas, colecao_mesa):
     posicoes_alvo = {
         "Base_Inferior": (0.0, -45.0, (0.0, 0.0, 0.0)),
         "Tampa_Superior": (0.0, 45.0, (0.0, 0.0, 0.0)),
-        "Coluna_Esquerda_Portas": (-130.0, 0.0, (0.0, math.pi / 2.0, 0.0)),
-        "Coluna_Direita_Grip": (130.0, 0.0, (0.0, -math.pi / 2.0, 0.0)),
+        "Coluna_Esquerda_Portas": (-128.0, 0.0, (0.0, -math.pi / 2.0, 0.0)),
+        "Coluna_Direita_Grip": (128.0, 0.0, (0.0, math.pi / 2.0, 0.0)),
     }
     for peca in lista_pecas_montadas:
         copia = peca.copy()
@@ -1061,7 +1114,6 @@ def criar_copias_mesa_impressao(lista_pecas_montadas, colecao_mesa):
         copia.rotation_euler = rot
         bpy.context.view_layer.update()
         _apoiar_em_z_zero(copia, cx, cy)
-        # Aplica rotação e translação para o STL sair exatamente na posição plana
         bpy.ops.object.select_all(action="DESELECT")
         copia.select_set(True)
         bpy.context.view_layer.objects.active = copia

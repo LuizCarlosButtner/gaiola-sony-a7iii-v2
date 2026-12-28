@@ -1,6 +1,12 @@
 # Gaiola 3D Paramétrica para Sony Alpha A7 III (v2)
 
-Modelo 3D paramétrico em **Blender 4.5 LTS** (Python `bpy` + `bmesh`, solver `MANIFOLD`), baseado no anúncio de referência do AliExpress (6 imagens salvas em `referencias/anuncio/`) e adaptado às dimensões da **Sony Alpha A7 III (ILCE-7M3: 126,9 × 95,6 × 73,7 mm)**.
+Modelo 3D paramétrico em **Blender 4.5 LTS** (Python `bpy` + `bmesh`, solver `MANIFOLD`), baseado nas imagens de referência do anúncio (`referencias/anuncio/`) e adaptado para **Sony Alpha A7 III (126,9 × 95,6 × 73,7 mm)** e **Sony Alpha A7 IV (131,3 × 96,4 × 79,8 mm)**.
+
+### Especificações Principais (v2 Esguia)
+- **Largura externa nominal:** `146,1 mm` (vão interno `132,5 mm`, colunas esguias de `6,8 mm`).
+- **Base inferior (`7,5 mm`):** inclui a **aba frontal anti-giro ("mini sacada")** com recorte curvo abaixo da baioneta da lente, ressalto traseiro, abertura da bateria NP-FZ100 e furo inferior `1/4"-20` rebaixado.
+- **Tampa superior (`7,0 mm`):** ponte frontal esguia deixando EVF, hot shoe e dial livres, com sapata fria ISO 518 baixa/integrada nas versões `com_furos`.
+- **Porcas sextavadas em colunas finas:** nas versões `porca_sextavada`, cada extremidade da coluna recebe um flange externo discreto apenas na região da junta (`10,0 mm` para M4 / `8,8 mm` para M3), mantendo o corpo central em `6,8 mm` e imprimindo deitado pela face interna plana sem suportes.
 
 Todas as malhas foram validadas com **0 arestas não-manifold**, **0 arestas abertas** e **escala exata 1:1 em milímetros** nos arquivos `.stl` exportados.
 
@@ -26,10 +32,10 @@ Todas as malhas foram validadas com **0 arestas não-manifold**, **0 arestas abe
 | 04 | `04_modular_m4_rosca_direta_sem_furos` | 4 partes | Não (limpa) | 8× parafuso Allen DIN 912 **M4×20 mm** (rosca direta no material) |
 | 05 | `05_modular_m4_porca_sextavada_com_furos` | 4 partes | Sim | 8× parafuso Allen DIN 912 **M4×20 mm** + 8× porca sextavada **M4 DIN 934** |
 | 06 | `06_modular_m4_porca_sextavada_sem_furos` | 4 partes | Não (limpa) | 8× parafuso Allen DIN 912 **M4×20 mm** + 8× porca sextavada **M4 DIN 934** |
-| 07 | `07_modular_m3_rosca_direta_com_furos` | 4 partes | Sim | 8× parafuso Allen DIN 912 **M3×20 mm** (rosca direta no material) |
-| 08 | `08_modular_m3_rosca_direta_sem_furos` | 4 partes | Não (limpa) | 8× parafuso Allen DIN 912 **M3×20 mm** (rosca direta no material) |
-| 09 | `09_modular_m3_porca_sextavada_com_furos` | 4 partes | Sim | 8× parafuso Allen DIN 912 **M3×20 mm** + 8× porca sextavada **M3 DIN 934** |
-| 10 | `10_modular_m3_porca_sextavada_sem_furos` | 4 partes | Não (limpa) | 8× parafuso Allen DIN 912 **M3×20 mm** + 8× porca sextavada **M3 DIN 934** |
+| 07 | `07_modular_m3_rosca_direta_com_furos` | 4 partes | Sim | 8× parafuso Allen DIN 912 **M3×18 mm** (rosca direta no material) |
+| 08 | `08_modular_m3_rosca_direta_sem_furos` | 4 partes | Não (limpa) | 8× parafuso Allen DIN 912 **M3×18 mm** (rosca direta no material) |
+| 09 | `09_modular_m3_porca_sextavada_com_furos` | 4 partes | Sim | 8× parafuso Allen DIN 912 **M3×18 mm** + 8× porca sextavada **M3 DIN 934** |
+| 10 | `10_modular_m3_porca_sextavada_sem_furos` | 4 partes | Não (limpa) | 8× parafuso Allen DIN 912 **M3×18 mm** + 8× porca sextavada **M3 DIN 934** |
 
 ### Padrão de Furações e Encaixes
 - **Furo inferior 1/4"-20 (OBRIGATÓRIO em todas as 10 versões):** rasgo oblongo `10,0 × 6,8 mm` com rebaixo inferior `18,0 × 16,0 × 5,5 mm` (prateleira sólida restante: `4,5 mm`).
