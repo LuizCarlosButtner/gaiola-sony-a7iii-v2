@@ -1,0 +1,226 @@
+{
+  "versoes": [
+    {
+      "identificador": "01_original_mesma_espessura_4_partes",
+      "descricao": "CAGE+v2 original com a mesma espessura (6,0 mm), dividido em 4 partes imprimíveis deitadas",
+      "ferragens": "Inferior: 4× M3×16 mm Allen DIN 912 | Superior: 4× M3×6 mm Allen DIN 912",
+      "arquivo_blend": "base_original_dividida/modelos_blend/01_original_mesma_espessura_4_partes.blend",
+      "pecas": [
+        {
+          "nome": "Base_Inferior",
+          "estanque": true,
+          "arestas_nao_manifold": 0,
+          "arestas_abertas": 0,
+          "vertices_soltos": 0,
+          "triangulos": 46894,
+          "volume_cm3": 28.23,
+          "dimensoes_mm": [
+            143.0,
+            63.61,
+            12.0
+          ]
+        },
+        {
+          "nome": "Coluna_Grip",
+          "estanque": true,
+          "arestas_nao_manifold": 0,
+          "arestas_abertas": 0,
+          "vertices_soltos": 0,
+          "triangulos": 27438,
+          "volume_cm3": 11.4,
+          "dimensoes_mm": [
+            6.02,
+            44.6,
+            78.5
+          ]
+        },
+        {
+          "nome": "Coluna_Portas",
+          "estanque": true,
+          "arestas_nao_manifold": 0,
+          "arestas_abertas": 0,
+          "vertices_soltos": 0,
+          "triangulos": 21476,
+          "volume_cm3": 9.22,
+          "dimensoes_mm": [
+            6.09,
+            44.93,
+            78.5
+          ]
+        },
+        {
+          "nome": "Tampa_Superior",
+          "estanque": true,
+          "arestas_nao_manifold": 0,
+          "arestas_abertas": 0,
+          "vertices_soltos": 0,
+          "triangulos": 61106,
+          "volume_cm3": 22.55,
+          "dimensoes_mm": [
+            142.91,
+            55.96,
+            21.0
+          ]
+        }
+      ],
+      "stls": {
+        "base_inferior.stl": {
+          "triangulos": 46894,
+          "dimensoes_mm": [
+            143.0,
+            63.61,
+            12.0
+          ],
+          "tamanho_kb": 2289.8
+        },
+        "coluna_grip.stl": {
+          "triangulos": 27438,
+          "dimensoes_mm": [
+            78.5,
+            44.6,
+            6.02
+          ],
+          "tamanho_kb": 1339.8
+        },
+        "coluna_portas.stl": {
+          "triangulos": 21476,
+          "dimensoes_mm": [
+            78.5,
+            44.93,
+            6.09
+          ],
+          "tamanho_kb": 1048.7
+        },
+        "tampa_superior.stl": {
+          "triangulos": 61106,
+          "dimensoes_mm": [
+            142.91,
+            55.96,
+            21.0
+          ],
+          "tamanho_kb": 2983.8
+        },
+        "conjunto_montado.stl": {
+          "triangulos": 156914,
+          "dimensoes_mm": [
+            143.0,
+            63.61,
+            102.3
+          ],
+          "tamanho_kb": 7661.9
+        }
+      }
+    },
+    {
+      "identificador": "02_reforcada_mais_grossa_4_partes",
+      "descricao": "CAGE+v2 reforçada (+2,5 mm nas colunas -> 8,5 mm; +2,2 mm base/tampa), mesma cavidade interna, 4 partes",
+      "ferragens": "Inferior: 4× M4×18 mm Allen DIN 912 | Superior: 4× M3×8 mm Allen DIN 912",
+      "arquivo_blend": "base_original_dividida/modelos_blend/02_reforcada_mais_grossa_4_partes.blend",
+      "pecas": [
+        {
+          "nome": "Base_Inferior",
+          "estanque": true,
+          "arestas_nao_manifold": 0,
+          "arestas_abertas": 0,
+          "vertices_soltos": 0,
+          "triangulos": 46638,
+          "volume_cm3": 38.49,
+          "dimensoes_mm": [
+            148.0,
+            63.61,
+            14.2
+          ]
+        },
+        {
+          "nome": "Coluna_Grip",
+          "estanque": true,
+          "arestas_nao_manifold": 0,
+          "arestas_abertas": 0,
+          "vertices_soltos": 0,
+          "triangulos": 27414,
+          "volume_cm3": 15.69,
+          "dimensoes_mm": [
+            8.52,
+            44.6,
+            78.5
+          ]
+        },
+        {
+          "nome": "Coluna_Portas",
+          "estanque": true,
+          "arestas_nao_manifold": 0,
+          "arestas_abertas": 0,
+          "vertices_soltos": 0,
+          "triangulos": 21530,
+          "volume_cm3": 12.95,
+          "dimensoes_mm": [
+            8.59,
+            44.93,
+            78.5
+          ]
+        },
+        {
+          "nome": "Tampa_Superior",
+          "estanque": true,
+          "arestas_nao_manifold": 0,
+          "arestas_abertas": 0,
+          "vertices_soltos": 0,
+          "triangulos": 61082,
+          "volume_cm3": 27.98,
+          "dimensoes_mm": [
+            147.91,
+            55.96,
+            23.2
+          ]
+        }
+      ],
+      "stls": {
+        "base_inferior.stl": {
+          "triangulos": 46638,
+          "dimensoes_mm": [
+            148.0,
+            63.61,
+            14.2
+          ],
+          "tamanho_kb": 2277.3
+        },
+        "coluna_grip.stl": {
+          "triangulos": 27414,
+          "dimensoes_mm": [
+            78.5,
+            44.6,
+            8.52
+          ],
+          "tamanho_kb": 1338.7
+        },
+        "coluna_portas.stl": {
+          "triangulos": 21530,
+          "dimensoes_mm": [
+            78.5,
+            44.93,
+            8.59
+          ],
+          "tamanho_kb": 1051.4
+        },
+        "tampa_superior.stl": {
+          "triangulos": 61082,
+          "dimensoes_mm": [
+            147.91,
+            55.96,
+            23.2
+          ],
+          "tamanho_kb": 2982.6
+        },
+        "conjunto_montado.stl": {
+          "triangulos": 156664,
+          "dimensoes_mm": [
+            148.0,
+            63.61,
+            106.7
+          ],
+          "tamanho_kb": 7649.7
+        }
+      }
+    }
+  ]
+}
