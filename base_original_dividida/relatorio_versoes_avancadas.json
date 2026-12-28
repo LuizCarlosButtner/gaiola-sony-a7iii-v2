@@ -1,0 +1,372 @@
+{
+  "versoes": [
+    {
+      "identificador": "03_reforcada_topo_avancado_frente_4_partes",
+      "descricao": "Base reforçada reta (sem chanfro Z) + colunas originais reforçadas (M4 Ø3,4) + topo avançado para frente livrando botões",
+      "ferragens": "Inferior: 4× M4×18 mm Allen (piloto Ø3,4 mm) | Superior: 4× M3×8 mm Allen horizontais",
+      "arquivo_blend": "base_original_dividida/modelos_blend/03_reforcada_topo_avancado_frente_4_partes.blend",
+      "pecas": [
+        {
+          "nome": "Base_Inferior",
+          "estanque": true,
+          "arestas_nao_manifold": 0,
+          "arestas_abertas": 0,
+          "vertices_soltos": 0,
+          "triangulos": 24280,
+          "volume_cm3": 40.42,
+          "dimensoes_mm": [
+            148.0,
+            63.61,
+            14.2
+          ]
+        },
+        {
+          "nome": "Coluna_Grip",
+          "estanque": true,
+          "arestas_nao_manifold": 0,
+          "arestas_abertas": 0,
+          "vertices_soltos": 0,
+          "triangulos": 27414,
+          "volume_cm3": 15.71,
+          "dimensoes_mm": [
+            8.52,
+            44.6,
+            78.5
+          ]
+        },
+        {
+          "nome": "Coluna_Portas",
+          "estanque": true,
+          "arestas_nao_manifold": 0,
+          "arestas_abertas": 0,
+          "vertices_soltos": 0,
+          "triangulos": 20916,
+          "volume_cm3": 12.98,
+          "dimensoes_mm": [
+            8.59,
+            44.93,
+            78.5
+          ]
+        },
+        {
+          "nome": "Tampa_Superior",
+          "estanque": true,
+          "arestas_nao_manifold": 0,
+          "arestas_abertas": 0,
+          "vertices_soltos": 0,
+          "triangulos": 2704,
+          "volume_cm3": 34.45,
+          "dimensoes_mm": [
+            148.0,
+            53.5,
+            23.2
+          ]
+        }
+      ],
+      "stls": {
+        "base_inferior.stl": {
+          "triangulos": 24280,
+          "dimensoes_mm": [
+            148.0,
+            63.61,
+            14.2
+          ],
+          "tamanho_kb": 1185.6
+        },
+        "coluna_grip.stl": {
+          "triangulos": 27414,
+          "dimensoes_mm": [
+            78.5,
+            44.6,
+            8.52
+          ],
+          "tamanho_kb": 1338.7
+        },
+        "coluna_portas.stl": {
+          "triangulos": 20916,
+          "dimensoes_mm": [
+            78.5,
+            44.93,
+            8.59
+          ],
+          "tamanho_kb": 1021.4
+        },
+        "tampa_superior.stl": {
+          "triangulos": 2704,
+          "dimensoes_mm": [
+            148.0,
+            53.5,
+            23.2
+          ],
+          "tamanho_kb": 132.1
+        },
+        "conjunto_montado.stl": {
+          "triangulos": 75314,
+          "dimensoes_mm": [
+            148.0,
+            63.61,
+            106.7
+          ],
+          "tamanho_kb": 3677.5
+        }
+      }
+    },
+    {
+      "identificador": "04_reforcada_colunas_altas_topo_reto_rosca_m4",
+      "descricao": "Base reta sem chanfro Z + colunas altas retas + tampa 100% reta avançada para frente + 8 parafusos M4 rosca direta (Ø3,4)",
+      "ferragens": "8× M4×18 mm Allen DIN 912 (rosca direta piloto Ø3,4 mm)",
+      "arquivo_blend": "base_original_dividida/modelos_blend/04_reforcada_colunas_altas_topo_reto_rosca_m4.blend",
+      "pecas": [
+        {
+          "nome": "Base_Inferior",
+          "estanque": true,
+          "arestas_nao_manifold": 0,
+          "arestas_abertas": 0,
+          "vertices_soltos": 0,
+          "triangulos": 24280,
+          "volume_cm3": 40.42,
+          "dimensoes_mm": [
+            148.0,
+            63.61,
+            14.2
+          ]
+        },
+        {
+          "nome": "Coluna_Grip",
+          "estanque": true,
+          "arestas_nao_manifold": 0,
+          "arestas_abertas": 0,
+          "vertices_soltos": 0,
+          "triangulos": 27200,
+          "volume_cm3": 17.93,
+          "dimensoes_mm": [
+            8.52,
+            44.6,
+            90.5
+          ]
+        },
+        {
+          "nome": "Coluna_Portas",
+          "estanque": true,
+          "arestas_nao_manifold": 0,
+          "arestas_abertas": 0,
+          "vertices_soltos": 0,
+          "triangulos": 20674,
+          "volume_cm3": 17.09,
+          "dimensoes_mm": [
+            8.59,
+            44.93,
+            90.5
+          ]
+        },
+        {
+          "nome": "Tampa_Superior",
+          "estanque": true,
+          "arestas_nao_manifold": 0,
+          "arestas_abertas": 0,
+          "vertices_soltos": 0,
+          "triangulos": 3144,
+          "volume_cm3": 27.31,
+          "dimensoes_mm": [
+            148.0,
+            53.5,
+            8.0
+          ]
+        }
+      ],
+      "stls": {
+        "base_inferior.stl": {
+          "triangulos": 24280,
+          "dimensoes_mm": [
+            148.0,
+            63.61,
+            14.2
+          ],
+          "tamanho_kb": 1185.6
+        },
+        "coluna_grip.stl": {
+          "triangulos": 27200,
+          "dimensoes_mm": [
+            90.5,
+            44.6,
+            8.52
+          ],
+          "tamanho_kb": 1328.2
+        },
+        "coluna_portas.stl": {
+          "triangulos": 20674,
+          "dimensoes_mm": [
+            90.5,
+            44.93,
+            8.59
+          ],
+          "tamanho_kb": 1009.6
+        },
+        "tampa_superior.stl": {
+          "triangulos": 3144,
+          "dimensoes_mm": [
+            148.0,
+            53.5,
+            8.0
+          ],
+          "tamanho_kb": 153.6
+        },
+        "conjunto_montado.stl": {
+          "triangulos": 75298,
+          "dimensoes_mm": [
+            148.0,
+            63.61,
+            106.7
+          ],
+          "tamanho_kb": 3676.7
+        }
+      }
+    },
+    {
+      "identificador": "05_reforcada_colunas_altas_topo_reto_porca_m4",
+      "descricao": "Base reta sem chanfro Z + colunas altas retas + tampa 100% reta avançada para frente + 8 porcas sextavadas M4",
+      "ferragens": "8× M4×18 mm Allen DIN 912 + 8× porca sextavada M4 DIN 934",
+      "arquivo_blend": "base_original_dividida/modelos_blend/05_reforcada_colunas_altas_topo_reto_porca_m4.blend",
+      "pecas": [
+        {
+          "nome": "Base_Inferior",
+          "estanque": true,
+          "arestas_nao_manifold": 0,
+          "arestas_abertas": 0,
+          "vertices_soltos": 0,
+          "triangulos": 23942,
+          "volume_cm3": 41.69,
+          "dimensoes_mm": [
+            151.2,
+            63.61,
+            14.2
+          ]
+        },
+        {
+          "nome": "Coluna_Grip",
+          "estanque": true,
+          "arestas_nao_manifold": 0,
+          "arestas_abertas": 0,
+          "vertices_soltos": 0,
+          "triangulos": 27594,
+          "volume_cm3": 18.19,
+          "dimensoes_mm": [
+            10.12,
+            44.6,
+            90.5
+          ]
+        },
+        {
+          "nome": "Coluna_Portas",
+          "estanque": true,
+          "arestas_nao_manifold": 0,
+          "arestas_abertas": 0,
+          "vertices_soltos": 0,
+          "triangulos": 20616,
+          "volume_cm3": 18.21,
+          "dimensoes_mm": [
+            10.19,
+            44.93,
+            90.5
+          ]
+        },
+        {
+          "nome": "Tampa_Superior",
+          "estanque": true,
+          "arestas_nao_manifold": 0,
+          "arestas_abertas": 0,
+          "vertices_soltos": 0,
+          "triangulos": 3140,
+          "volume_cm3": 28.35,
+          "dimensoes_mm": [
+            151.2,
+            53.5,
+            8.0
+          ]
+        }
+      ],
+      "stls": {
+        "base_inferior.stl": {
+          "triangulos": 23942,
+          "dimensoes_mm": [
+            151.2,
+            63.61,
+            14.2
+          ],
+          "tamanho_kb": 1169.1
+        },
+        "coluna_grip.stl": {
+          "triangulos": 27594,
+          "dimensoes_mm": [
+            90.5,
+            44.6,
+            10.12
+          ],
+          "tamanho_kb": 1347.4
+        },
+        "coluna_portas.stl": {
+          "triangulos": 20616,
+          "dimensoes_mm": [
+            90.5,
+            44.93,
+            10.19
+          ],
+          "tamanho_kb": 1006.7
+        },
+        "tampa_superior.stl": {
+          "triangulos": 3140,
+          "dimensoes_mm": [
+            151.2,
+            53.5,
+            8.0
+          ],
+          "tamanho_kb": 153.4
+        },
+        "conjunto_montado.stl": {
+          "triangulos": 75292,
+          "dimensoes_mm": [
+            151.2,
+            63.61,
+            106.7
+          ],
+          "tamanho_kb": 3676.4
+        }
+      }
+    }
+  ],
+  "peca_teste_m4": {
+    "identificador": "teste_rosca_m4_5_furos",
+    "descricao": "Bloco vertical de teste para parafuso M4 com 5 furos calibrados (3.8, 3.6, 3.5, 3.4, 3.2 mm) e marcação em relevo",
+    "diametros_mm": [
+      3.8,
+      3.6,
+      3.5,
+      3.4,
+      3.2
+    ],
+    "arquivo_blend": "base_original_dividida/modelos_blend/teste_rosca_m4_5_furos.blend",
+    "peca": {
+      "nome": "Teste_Rosca_M4_5_Furos",
+      "estanque": true,
+      "arestas_nao_manifold": 0,
+      "arestas_abertas": 0,
+      "vertices_soltos": 0,
+      "triangulos": 2972,
+      "volume_cm3": 26.78,
+      "dimensoes_mm": [
+        86.0,
+        20.0,
+        16.9
+      ]
+    },
+    "stl": {
+      "triangulos": 2972,
+      "dimensoes_mm": [
+        86.0,
+        20.0,
+        16.9
+      ],
+      "tamanho_kb": 145.2
+    }
+  }
+}
