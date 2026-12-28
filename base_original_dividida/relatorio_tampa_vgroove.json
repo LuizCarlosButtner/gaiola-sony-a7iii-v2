@@ -1,0 +1,66 @@
+{
+  "tampas_vgroove": [
+    {
+      "versao": "01_original_mesma_espessura_4_partes",
+      "angulo_v_esquerdo_graus": 20.9,
+      "angulo_v_direito_graus": 21.7,
+      "espessura_dobradica_mm": 0.65,
+      "arquivo_blend": "base_original_dividida/modelos_blend/01_tampa_plana_vgroove_original.blend",
+      "arquivo_stl": "base_original_dividida/stls/01_original_mesma_espessura_4_partes/tampa_superior_plana_vgroove.stl",
+      "malha": {
+        "nome": "Tampa_Plana_VGroove",
+        "estanque": true,
+        "arestas_nao_manifold": 0,
+        "arestas_abertas": 0,
+        "vertices_soltos": 0,
+        "triangulos": 61696,
+        "volume_cm3": 22.61,
+        "dimensoes_mm": [
+          149.6,
+          55.96,
+          9.69
+        ]
+      },
+      "stl": {
+        "triangulos": 61696,
+        "dimensoes_mm": [
+          149.6,
+          55.96,
+          9.69
+        ],
+        "tamanho_kb": 3012.6
+      }
+    },
+    {
+      "versao": "02_reforcada_mais_grossa_4_partes",
+      "angulo_v_esquerdo_graus": 20.9,
+      "angulo_v_direito_graus": 21.7,
+      "espessura_dobradica_mm": 0.75,
+      "arquivo_blend": "base_original_dividida/modelos_blend/02_tampa_plana_vgroove_reforcada.blend",
+      "arquivo_stl": "base_original_dividida/stls/02_reforcada_mais_grossa_4_partes/tampa_superior_plana_vgroove.stl",
+      "malha": {
+        "nome": "Tampa_Plana_VGroove",
+        "estanque": true,
+        "arestas_nao_manifold": 0,
+        "arestas_abertas": 0,
+        "vertices_soltos": 0,
+        "triangulos": 61672,
+        "volume_cm3": 27.98,
+        "dimensoes_mm": [
+          155.86,
+          55.96,
+          11.72
+        ]
+      },
+      "stl": {
+        "triangulos": 61672,
+        "dimensoes_mm": [
+          155.86,
+          55.96,
+          11.72
+        ],
+        "tamanho_kb": 3011.4
+      }
+    }
+  ]
+}
