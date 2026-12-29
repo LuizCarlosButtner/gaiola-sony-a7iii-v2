@@ -4,7 +4,8 @@
       "versao": "01_original_mesma_espessura_4_partes",
       "angulo_v_esquerdo_graus": 20.9,
       "angulo_v_direito_graus": 21.7,
-      "espessura_dobradica_mm": 0.65,
+      "espessura_dobradica_mm": 1.2,
+      "reforcada_8_2mm": false,
       "arquivo_blend": "base_original_dividida/modelos_blend/01_tampa_plana_vgroove_original.blend",
       "arquivo_stl": "base_original_dividida/stls/01_original_mesma_espessura_4_partes/tampa_superior_plana_vgroove.stl",
       "malha": {
@@ -13,29 +14,30 @@
         "arestas_nao_manifold": 0,
         "arestas_abertas": 0,
         "vertices_soltos": 0,
-        "triangulos": 61696,
-        "volume_cm3": 22.61,
+        "triangulos": 59618,
+        "volume_cm3": 22.97,
         "dimensoes_mm": [
-          149.6,
+          149.92,
           55.96,
-          9.69
+          9.68
         ]
       },
       "stl": {
-        "triangulos": 61696,
+        "triangulos": 59618,
         "dimensoes_mm": [
-          149.6,
+          149.92,
           55.96,
-          9.69
+          9.68
         ],
-        "tamanho_kb": 3012.6
+        "tamanho_kb": 2911.1
       }
     },
     {
       "versao": "02_reforcada_mais_grossa_4_partes",
       "angulo_v_esquerdo_graus": 20.9,
       "angulo_v_direito_graus": 21.7,
-      "espessura_dobradica_mm": 0.75,
+      "espessura_dobradica_mm": 1.64,
+      "reforcada_8_2mm": true,
       "arquivo_blend": "base_original_dividida/modelos_blend/02_tampa_plana_vgroove_reforcada.blend",
       "arquivo_stl": "base_original_dividida/stls/02_reforcada_mais_grossa_4_partes/tampa_superior_plana_vgroove.stl",
       "malha": {
@@ -44,22 +46,22 @@
         "arestas_nao_manifold": 0,
         "arestas_abertas": 0,
         "vertices_soltos": 0,
-        "triangulos": 61672,
-        "volume_cm3": 27.98,
+        "triangulos": 59624,
+        "volume_cm3": 31.46,
         "dimensoes_mm": [
-          155.86,
+          149.92,
           55.96,
-          11.72
+          11.88
         ]
       },
       "stl": {
-        "triangulos": 61672,
+        "triangulos": 59624,
         "dimensoes_mm": [
-          155.86,
+          149.92,
           55.96,
-          11.72
+          11.88
         ],
-        "tamanho_kb": 3011.4
+        "tamanho_kb": 2911.4
       }
     }
   ]
