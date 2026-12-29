@@ -1,0 +1,126 @@
+{
+  "versao_base": "02_reforcada_mais_grossa_4_partes",
+  "espessura_central_mm": 8.2,
+  "variacoes": [
+    {
+      "percentual": 10,
+      "espessura_dobradica_mm": 0.82,
+      "angulo_v_esquerdo_graus": 20.9,
+      "angulo_v_direito_graus": 21.7,
+      "arquivo_stl": "stls/02_reforcada_mais_grossa_4_partes/vgroove_alturas/tampa_vgroove_reforcada_10pct_0_82mm.stl",
+      "malha": {
+        "nome": "Tampa_VGroove_10pct",
+        "estanque": true,
+        "arestas_nao_manifold": 0,
+        "arestas_abertas": 0,
+        "vertices_soltos": 0,
+        "triangulos": 61676,
+        "volume_cm3": 27.99,
+        "dimensoes_mm": [
+          155.86,
+          55.96,
+          11.72
+        ]
+      },
+      "stl": {
+        "triangulos": 61676,
+        "dimensoes_mm": [
+          155.86,
+          55.96,
+          11.72
+        ],
+        "tamanho_kb": 3011.6
+      }
+    },
+    {
+      "percentual": 20,
+      "espessura_dobradica_mm": 1.64,
+      "angulo_v_esquerdo_graus": 20.9,
+      "angulo_v_direito_graus": 21.7,
+      "arquivo_stl": "stls/02_reforcada_mais_grossa_4_partes/vgroove_alturas/tampa_vgroove_reforcada_20pct_1_64mm.stl",
+      "malha": {
+        "nome": "Tampa_VGroove_20pct",
+        "estanque": true,
+        "arestas_nao_manifold": 0,
+        "arestas_abertas": 0,
+        "vertices_soltos": 0,
+        "triangulos": 61706,
+        "volume_cm3": 28.09,
+        "dimensoes_mm": [
+          155.86,
+          55.96,
+          11.72
+        ]
+      },
+      "stl": {
+        "triangulos": 61706,
+        "dimensoes_mm": [
+          155.86,
+          55.96,
+          11.72
+        ],
+        "tamanho_kb": 3013.1
+      }
+    },
+    {
+      "percentual": 30,
+      "espessura_dobradica_mm": 2.46,
+      "angulo_v_esquerdo_graus": 20.9,
+      "angulo_v_direito_graus": 21.7,
+      "arquivo_stl": "stls/02_reforcada_mais_grossa_4_partes/vgroove_alturas/tampa_vgroove_reforcada_30pct_2_46mm.stl",
+      "malha": {
+        "nome": "Tampa_VGroove_30pct",
+        "estanque": true,
+        "arestas_nao_manifold": 0,
+        "arestas_abertas": 0,
+        "vertices_soltos": 0,
+        "triangulos": 61714,
+        "volume_cm3": 28.19,
+        "dimensoes_mm": [
+          155.86,
+          55.96,
+          11.72
+        ]
+      },
+      "stl": {
+        "triangulos": 61714,
+        "dimensoes_mm": [
+          155.86,
+          55.96,
+          11.72
+        ],
+        "tamanho_kb": 3013.5
+      }
+    },
+    {
+      "percentual": 40,
+      "espessura_dobradica_mm": 3.28,
+      "angulo_v_esquerdo_graus": 20.9,
+      "angulo_v_direito_graus": 21.7,
+      "arquivo_stl": "stls/02_reforcada_mais_grossa_4_partes/vgroove_alturas/tampa_vgroove_reforcada_40pct_3_28mm.stl",
+      "malha": {
+        "nome": "Tampa_VGroove_40pct",
+        "estanque": true,
+        "arestas_nao_manifold": 0,
+        "arestas_abertas": 0,
+        "vertices_soltos": 0,
+        "triangulos": 61672,
+        "volume_cm3": 28.27,
+        "dimensoes_mm": [
+          155.86,
+          55.96,
+          11.72
+        ]
+      },
+      "stl": {
+        "triangulos": 61672,
+        "dimensoes_mm": [
+          155.86,
+          55.96,
+          11.72
+        ],
+        "tamanho_kb": 3011.4
+      }
+    }
+  ]
+}
