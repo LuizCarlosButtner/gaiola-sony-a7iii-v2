@@ -635,7 +635,7 @@ def gerar_uma_tampa_padrao(versao_pasta, nome_blend, esp_dobradica_mm, reforcar)
 
 def main():
     resultados = [
-        gerar_uma_tampa_padrao("01_original_mesma_espessura_4_partes", "01_tampa_plana_vgroove_original.blend", 1.20, False),
+        gerar_uma_tampa_padrao("01_original_mesma_espessura_4_partes", "01_tampa_plana_vgroove_original.blend", 0.90, False),
         gerar_uma_tampa_padrao("02_reforcada_mais_grossa_4_partes", "02_tampa_plana_vgroove_reforcada.blend", 1.64, True),
     ]
     with open(CAMINHO_RELATORIO, "w", encoding="utf-8") as arq:

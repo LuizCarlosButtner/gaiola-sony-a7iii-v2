@@ -4,7 +4,7 @@
       "versao": "01_original_mesma_espessura_4_partes",
       "angulo_v_esquerdo_graus": 20.9,
       "angulo_v_direito_graus": 21.7,
-      "espessura_dobradica_mm": 1.2,
+      "espessura_dobradica_mm": 0.9,
       "reforcada_8_2mm": false,
       "arquivo_blend": "base_original_dividida/modelos_blend/01_tampa_plana_vgroove_original.blend",
       "arquivo_stl": "base_original_dividida/stls/01_original_mesma_espessura_4_partes/tampa_superior_plana_vgroove.stl",
@@ -15,7 +15,7 @@
         "arestas_abertas": 0,
         "vertices_soltos": 0,
         "triangulos": 34492,
-        "volume_cm3": 24.26,
+        "volume_cm3": 24.22,
         "dimensoes_mm": [
           149.92,
           55.96,

@@ -10,6 +10,7 @@ Execução:
 
 import json
 import os
+import shutil
 import sys
 import bpy
 from mathutils import Vector
@@ -20,31 +21,48 @@ if DIRETORIO_SCRIPTS not in sys.path:
 
 import gerar_tampa_vgroove as vg
 
-PERCENTUAIS = [10, 20, 30, 40]
+PERCENTUAIS = [10, 15, 20, 30, 40]
 CAMINHO_RELATORIO = os.path.join(vg.DIRETORIO_SAIDA, "relatorio_tampas_vgroove_alturas.json")
 
 VERSOES_ALTURAS = [
     {
         "pasta": "01_original_mesma_espessura_4_partes",
-        "prefixo": "tampa_vgroove_original",
+        "prefixo": "tampa_vgroove_fina",
         "espessura_mm": vg.ESPESSURA_ORIGINAL_MM,
         "reforcar": False,
+        "percentual_escolhido": 15,
     },
     {
         "pasta": "02_reforcada_mais_grossa_4_partes",
-        "prefixo": "tampa_vgroove_reforcada",
+        "prefixo": "tampa_vgroove_grossa",
         "espessura_mm": vg.ESPESSURA_REFORCADA_MM,
         "reforcar": True,
+        "percentual_escolhido": 20,
     },
 ]
 
 
+def limpar_stls_vgroove_antigos(pasta_destino):
+    """Remove STLs com nomenclatura antiga dentro de vgroove_alturas para evitar duplicatas."""
+    if not os.path.isdir(pasta_destino):
+        return
+    for nome in os.listdir(pasta_destino):
+        if nome.endswith(".stl") and (
+            nome.startswith("tampa_vgroove_original_")
+            or nome.startswith("tampa_vgroove_reforcada_")
+            or nome.startswith("tampa_vgroove_fina_")
+            or nome.startswith("tampa_vgroove_grossa_")
+        ):
+            os.remove(os.path.join(pasta_destino, nome))
+
+
 def gerar_variacao_percentual(cfg_versao, percentual):
-    """Gera uma variação da tampa (fina ou reforçada) com dobradiça = percentual%."""
+    """Gera uma variação da tampa (fina ou grossa) com dobradiça = percentual%."""
     esp_base = cfg_versao["espessura_mm"]
     esp_dobradica = round(esp_base * (percentual / 100.0), 2)
     texto_esp = f"{esp_dobradica:.2f}".replace(".", "_")
-    nome_arquivo = f"{cfg_versao['prefixo']}_{percentual}pct_{texto_esp}mm.stl"
+    sufixo = "_ESCOLHIDA" if percentual == cfg_versao["percentual_escolhido"] else ""
+    nome_arquivo = f"{cfg_versao['prefixo']}_{percentual}pct_{texto_esp}mm{sufixo}.stl"
     pasta_destino = os.path.join(vg.PASTA_STL, cfg_versao["pasta"], "vgroove_alturas")
     os.makedirs(pasta_destino, exist_ok=True)
     caminho_stl = os.path.join(pasta_destino, nome_arquivo)
@@ -138,10 +156,69 @@ def renderizar_inspecao_stl(caminho_stl, nome_png, pos_cam, alvo, lente=50.0):
     print(f"[RENDER] {caminho_png}")
 
 
+def montar_kits_prontos():
+    """Organiza os dois kits completos prontos para imprimir em 00_KITS_PRONTOS_PARA_IMPRIMIR."""
+    pasta_kits = os.path.join(vg.PASTA_STL, "00_KITS_PRONTOS_PARA_IMPRIMIR")
+    if os.path.isdir(pasta_kits):
+        shutil.rmtree(pasta_kits)
+
+    pasta_fina_src = os.path.join(vg.PASTA_STL, "01_original_mesma_espessura_4_partes")
+    pasta_grossa_src = os.path.join(vg.PASTA_STL, "02_reforcada_mais_grossa_4_partes")
+
+    kit_fino = os.path.join(pasta_kits, "01_GAIOLA_FINA_6mm_VGROOVE_15pct")
+    kit_grosso = os.path.join(pasta_kits, "02_GAIOLA_GROSSA_8_2mm_VGROOVE_20pct")
+    os.makedirs(kit_fino, exist_ok=True)
+    os.makedirs(kit_grosso, exist_ok=True)
+
+    copias = [
+        (
+            os.path.join(pasta_fina_src, "base_inferior.stl"),
+            os.path.join(kit_fino, "01_base_inferior_fina.stl"),
+        ),
+        (
+            os.path.join(pasta_fina_src, "coluna_grip.stl"),
+            os.path.join(kit_fino, "02_coluna_esquerda_grip_fina.stl"),
+        ),
+        (
+            os.path.join(pasta_fina_src, "coluna_portas.stl"),
+            os.path.join(kit_fino, "03_coluna_direita_portas_fina.stl"),
+        ),
+        (
+            os.path.join(pasta_fina_src, "vgroove_alturas", "tampa_vgroove_fina_15pct_0_90mm_ESCOLHIDA.stl"),
+            os.path.join(kit_fino, "04_tampa_superior_vgroove_15pct_0_90mm_ESCOLHIDA.stl"),
+        ),
+        (
+            os.path.join(pasta_grossa_src, "base_inferior.stl"),
+            os.path.join(kit_grosso, "01_base_inferior_grossa.stl"),
+        ),
+        (
+            os.path.join(pasta_grossa_src, "coluna_grip.stl"),
+            os.path.join(kit_grosso, "02_coluna_esquerda_grip_grossa.stl"),
+        ),
+        (
+            os.path.join(pasta_grossa_src, "coluna_portas.stl"),
+            os.path.join(kit_grosso, "03_coluna_direita_portas_grossa.stl"),
+        ),
+        (
+            os.path.join(pasta_grossa_src, "vgroove_alturas", "tampa_vgroove_grossa_20pct_1_64mm_ESCOLHIDA.stl"),
+            os.path.join(kit_grosso, "04_tampa_superior_vgroove_20pct_1_64mm_ESCOLHIDA.stl"),
+        ),
+        (
+            os.path.join(pasta_grossa_src, "vgroove_alturas", "tampa_vgroove_grossa_15pct_1_23mm.stl"),
+            os.path.join(kit_grosso, "04b_tampa_superior_vgroove_15pct_1_23mm_alternativa.stl"),
+        ),
+    ]
+    for origem, destino in copias:
+        shutil.copy2(origem, destino)
+    print(f"[OK] Kits prontos organizados em: {pasta_kits}")
+
+
 def main():
     os.makedirs(vg.PASTA_RENDERS, exist_ok=True)
     resultados_por_versao = {}
     for cfg in VERSOES_ALTURAS:
+        pasta_destino = os.path.join(vg.PASTA_STL, cfg["pasta"], "vgroove_alturas")
+        limpar_stls_vgroove_antigos(pasta_destino)
         resultados_por_versao[cfg["pasta"]] = [gerar_variacao_percentual(cfg, p) for p in PERCENTUAIS]
 
     with open(CAMINHO_RELATORIO, "w", encoding="utf-8") as arq:
@@ -153,20 +230,26 @@ def main():
         )
     print(f"\n[OK] Relatório salvo em: {CAMINHO_RELATORIO}")
 
-    # Renderiza as 6 vistas obrigatórias (5 da versão reforçada 20% + fundo da versão original fina 20%)
-    stl_20_ref = os.path.join(
-        vg.PASTA_STL, "02_reforcada_mais_grossa_4_partes", "vgroove_alturas", "tampa_vgroove_reforcada_20pct_1_64mm.stl"
+    montar_kits_prontos()
+
+    # Renderiza as 7 vistas obrigatórias (5 da grossa 20% + fundo da fina 15% + close-up da grossa 15%)
+    stl_20_grossa = os.path.join(
+        vg.PASTA_STL, "02_reforcada_mais_grossa_4_partes", "vgroove_alturas", "tampa_vgroove_grossa_20pct_1_64mm_ESCOLHIDA.stl"
     )
-    stl_20_orig = os.path.join(
-        vg.PASTA_STL, "01_original_mesma_espessura_4_partes", "vgroove_alturas", "tampa_vgroove_original_20pct_1_20mm.stl"
+    stl_15_grossa = os.path.join(
+        vg.PASTA_STL, "02_reforcada_mais_grossa_4_partes", "vgroove_alturas", "tampa_vgroove_grossa_15pct_1_23mm.stl"
     )
-    renderizar_inspecao_stl(stl_20_ref, "13_tampa_vgroove_reforcada_elevacao_xz.png", (0.0, -180.0, 6.0), (0.0, 52.0, 5.0), lente=52.0)
-    renderizar_inspecao_stl(stl_20_ref, "14_tampa_vgroove_reforcada_fundo.png", (20.0, -50.0, -170.0), (0.0, 52.0, 4.0), lente=42.0)
-    renderizar_inspecao_stl(stl_20_ref, "15_tampa_vgroove_closeup_esquerdo.png", (-40.0, -45.0, 48.0), (-40.0, 42.0, 4.0), lente=65.0)
-    renderizar_inspecao_stl(stl_20_ref, "16_tampa_vgroove_closeup_direito.png", (37.6, -35.0, 48.0), (37.6, 54.0, 4.0), lente=65.0)
-    renderizar_inspecao_stl(stl_20_ref, "17_tampa_vgroove_topo_geral_15_roscas_m5.png", (10.0, -35.0, 175.0), (0.0, 50.0, 4.0), lente=42.0)
-    renderizar_inspecao_stl(stl_20_orig, "18_tampa_vgroove_original_fina_fundo.png", (20.0, -50.0, -170.0), (0.0, 52.0, 3.0), lente=42.0)
-    print("[CONCLUÍDO] Tampas V-groove (fina 6,0 mm e grossa 8,2 mm) e 6 renders gerados com sucesso!")
+    stl_15_fina = os.path.join(
+        vg.PASTA_STL, "01_original_mesma_espessura_4_partes", "vgroove_alturas", "tampa_vgroove_fina_15pct_0_90mm_ESCOLHIDA.stl"
+    )
+    renderizar_inspecao_stl(stl_20_grossa, "13_tampa_vgroove_reforcada_elevacao_xz.png", (0.0, -180.0, 6.0), (0.0, 52.0, 5.0), lente=52.0)
+    renderizar_inspecao_stl(stl_20_grossa, "14_tampa_vgroove_reforcada_fundo.png", (20.0, -50.0, -170.0), (0.0, 52.0, 4.0), lente=42.0)
+    renderizar_inspecao_stl(stl_20_grossa, "15_tampa_vgroove_closeup_esquerdo.png", (-40.0, -45.0, 48.0), (-40.0, 42.0, 4.0), lente=65.0)
+    renderizar_inspecao_stl(stl_20_grossa, "16_tampa_vgroove_closeup_direito.png", (37.6, -35.0, 48.0), (37.6, 54.0, 4.0), lente=65.0)
+    renderizar_inspecao_stl(stl_20_grossa, "17_tampa_vgroove_topo_geral_15_roscas_m5.png", (10.0, -35.0, 175.0), (0.0, 50.0, 4.0), lente=42.0)
+    renderizar_inspecao_stl(stl_15_fina, "18_tampa_vgroove_original_fina_fundo.png", (20.0, -50.0, -170.0), (0.0, 52.0, 3.0), lente=42.0)
+    renderizar_inspecao_stl(stl_15_grossa, "19_tampa_vgroove_grossa_15pct_closeup_direito.png", (37.6, -35.0, 48.0), (37.6, 54.0, 4.0), lente=65.0)
+    print("[CONCLUÍDO] Tampas V-groove (fina 6,0 mm e grossa 8,2 mm), kits prontos e 7 renders gerados com sucesso!")
 
 
 if __name__ == "__main__":

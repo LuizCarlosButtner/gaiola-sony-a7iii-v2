@@ -8,9 +8,9 @@
         "espessura_dobradica_mm": 0.6,
         "angulo_v_esquerdo_graus": 20.9,
         "angulo_v_direito_graus": 21.7,
-        "arquivo_stl": "stls/01_original_mesma_espessura_4_partes/vgroove_alturas/tampa_vgroove_original_10pct_0_60mm.stl",
+        "arquivo_stl": "stls/01_original_mesma_espessura_4_partes/vgroove_alturas/tampa_vgroove_fina_10pct_0_60mm.stl",
         "malha": {
-          "nome": "tampa_vgroove_original_10pct",
+          "nome": "tampa_vgroove_fina_10pct",
           "estanque": true,
           "arestas_nao_manifold": 0,
           "arestas_abertas": 0,
@@ -36,13 +36,45 @@
       {
         "versao": "01_original_mesma_espessura_4_partes",
         "espessura_tampa_mm": 6.0,
+        "percentual": 15,
+        "espessura_dobradica_mm": 0.9,
+        "angulo_v_esquerdo_graus": 20.9,
+        "angulo_v_direito_graus": 21.7,
+        "arquivo_stl": "stls/01_original_mesma_espessura_4_partes/vgroove_alturas/tampa_vgroove_fina_15pct_0_90mm_ESCOLHIDA.stl",
+        "malha": {
+          "nome": "tampa_vgroove_fina_15pct",
+          "estanque": true,
+          "arestas_nao_manifold": 0,
+          "arestas_abertas": 0,
+          "vertices_soltos": 0,
+          "triangulos": 34492,
+          "volume_cm3": 24.22,
+          "dimensoes_mm": [
+            149.92,
+            55.96,
+            9.68
+          ]
+        },
+        "stl": {
+          "triangulos": 34492,
+          "dimensoes_mm": [
+            149.92,
+            55.96,
+            9.68
+          ],
+          "tamanho_kb": 1684.3
+        }
+      },
+      {
+        "versao": "01_original_mesma_espessura_4_partes",
+        "espessura_tampa_mm": 6.0,
         "percentual": 20,
         "espessura_dobradica_mm": 1.2,
         "angulo_v_esquerdo_graus": 20.9,
         "angulo_v_direito_graus": 21.7,
-        "arquivo_stl": "stls/01_original_mesma_espessura_4_partes/vgroove_alturas/tampa_vgroove_original_20pct_1_20mm.stl",
+        "arquivo_stl": "stls/01_original_mesma_espessura_4_partes/vgroove_alturas/tampa_vgroove_fina_20pct_1_20mm.stl",
         "malha": {
-          "nome": "tampa_vgroove_original_20pct",
+          "nome": "tampa_vgroove_fina_20pct",
           "estanque": true,
           "arestas_nao_manifold": 0,
           "arestas_abertas": 0,
@@ -72,9 +104,9 @@
         "espessura_dobradica_mm": 1.8,
         "angulo_v_esquerdo_graus": 20.9,
         "angulo_v_direito_graus": 21.7,
-        "arquivo_stl": "stls/01_original_mesma_espessura_4_partes/vgroove_alturas/tampa_vgroove_original_30pct_1_80mm.stl",
+        "arquivo_stl": "stls/01_original_mesma_espessura_4_partes/vgroove_alturas/tampa_vgroove_fina_30pct_1_80mm.stl",
         "malha": {
-          "nome": "tampa_vgroove_original_30pct",
+          "nome": "tampa_vgroove_fina_30pct",
           "estanque": true,
           "arestas_nao_manifold": 0,
           "arestas_abertas": 0,
@@ -104,9 +136,9 @@
         "espessura_dobradica_mm": 2.4,
         "angulo_v_esquerdo_graus": 20.9,
         "angulo_v_direito_graus": 21.7,
-        "arquivo_stl": "stls/01_original_mesma_espessura_4_partes/vgroove_alturas/tampa_vgroove_original_40pct_2_40mm.stl",
+        "arquivo_stl": "stls/01_original_mesma_espessura_4_partes/vgroove_alturas/tampa_vgroove_fina_40pct_2_40mm.stl",
         "malha": {
-          "nome": "tampa_vgroove_original_40pct",
+          "nome": "tampa_vgroove_fina_40pct",
           "estanque": true,
           "arestas_nao_manifold": 0,
           "arestas_abertas": 0,
@@ -138,9 +170,9 @@
         "espessura_dobradica_mm": 0.82,
         "angulo_v_esquerdo_graus": 20.9,
         "angulo_v_direito_graus": 21.7,
-        "arquivo_stl": "stls/02_reforcada_mais_grossa_4_partes/vgroove_alturas/tampa_vgroove_reforcada_10pct_0_82mm.stl",
+        "arquivo_stl": "stls/02_reforcada_mais_grossa_4_partes/vgroove_alturas/tampa_vgroove_grossa_10pct_0_82mm.stl",
         "malha": {
-          "nome": "tampa_vgroove_reforcada_10pct",
+          "nome": "tampa_vgroove_grossa_10pct",
           "estanque": true,
           "arestas_nao_manifold": 0,
           "arestas_abertas": 0,
@@ -166,13 +198,45 @@
       {
         "versao": "02_reforcada_mais_grossa_4_partes",
         "espessura_tampa_mm": 8.2,
+        "percentual": 15,
+        "espessura_dobradica_mm": 1.23,
+        "angulo_v_esquerdo_graus": 20.9,
+        "angulo_v_direito_graus": 21.7,
+        "arquivo_stl": "stls/02_reforcada_mais_grossa_4_partes/vgroove_alturas/tampa_vgroove_grossa_15pct_1_23mm.stl",
+        "malha": {
+          "nome": "tampa_vgroove_grossa_15pct",
+          "estanque": true,
+          "arestas_nao_manifold": 0,
+          "arestas_abertas": 0,
+          "vertices_soltos": 0,
+          "triangulos": 42640,
+          "volume_cm3": 32.77,
+          "dimensoes_mm": [
+            149.92,
+            55.96,
+            11.88
+          ]
+        },
+        "stl": {
+          "triangulos": 42640,
+          "dimensoes_mm": [
+            149.92,
+            55.96,
+            11.88
+          ],
+          "tamanho_kb": 2082.1
+        }
+      },
+      {
+        "versao": "02_reforcada_mais_grossa_4_partes",
+        "espessura_tampa_mm": 8.2,
         "percentual": 20,
         "espessura_dobradica_mm": 1.64,
         "angulo_v_esquerdo_graus": 20.9,
         "angulo_v_direito_graus": 21.7,
-        "arquivo_stl": "stls/02_reforcada_mais_grossa_4_partes/vgroove_alturas/tampa_vgroove_reforcada_20pct_1_64mm.stl",
+        "arquivo_stl": "stls/02_reforcada_mais_grossa_4_partes/vgroove_alturas/tampa_vgroove_grossa_20pct_1_64mm_ESCOLHIDA.stl",
         "malha": {
-          "nome": "tampa_vgroove_reforcada_20pct",
+          "nome": "tampa_vgroove_grossa_20pct",
           "estanque": true,
           "arestas_nao_manifold": 0,
           "arestas_abertas": 0,
@@ -202,9 +266,9 @@
         "espessura_dobradica_mm": 2.46,
         "angulo_v_esquerdo_graus": 20.9,
         "angulo_v_direito_graus": 21.7,
-        "arquivo_stl": "stls/02_reforcada_mais_grossa_4_partes/vgroove_alturas/tampa_vgroove_reforcada_30pct_2_46mm.stl",
+        "arquivo_stl": "stls/02_reforcada_mais_grossa_4_partes/vgroove_alturas/tampa_vgroove_grossa_30pct_2_46mm.stl",
         "malha": {
-          "nome": "tampa_vgroove_reforcada_30pct",
+          "nome": "tampa_vgroove_grossa_30pct",
           "estanque": true,
           "arestas_nao_manifold": 0,
           "arestas_abertas": 0,
@@ -234,9 +298,9 @@
         "espessura_dobradica_mm": 3.28,
         "angulo_v_esquerdo_graus": 20.9,
         "angulo_v_direito_graus": 21.7,
-        "arquivo_stl": "stls/02_reforcada_mais_grossa_4_partes/vgroove_alturas/tampa_vgroove_reforcada_40pct_3_28mm.stl",
+        "arquivo_stl": "stls/02_reforcada_mais_grossa_4_partes/vgroove_alturas/tampa_vgroove_grossa_40pct_3_28mm.stl",
         "malha": {
-          "nome": "tampa_vgroove_reforcada_40pct",
+          "nome": "tampa_vgroove_grossa_40pct",
           "estanque": true,
           "arestas_nao_manifold": 0,
           "arestas_abertas": 0,
