@@ -1,10 +1,11 @@
-"""Gera as 4 variações de altura do V-groove (10%, 20%, 30%, 40%) na tampa reforçada limpa.
+"""Gera as 4 variações de altura do V-groove (10%, 20%, 30%, 40%) nas duas versões (fina 6,0 mm e grossa 8,2 mm).
 
-Todas partem da malha uniforme ORIG_01 com reforço uniforme para 8,20 mm (base 100% reta
-em Z = 0, zero rampa, zero fragmentos no sulco V) e renderizam 4 vistas de inspeção.
+Todas partem da malha uniforme ORIG_01 com Cold Shoe preenchido, 15 furos com rosca
+helicoidal ISO M5x0,8 (4 esq + 5 centro + 6 dir 3+3), base 100% reta em Z = 0 sem chanfros
+e renderizam 6 vistas de inspeção.
 
 Execução:
-  /usr/local/bin/blender -b --python /Users/luizcarlospereira/programas/blender/gaiola_v2/base_original_dividida/scripts/gerar_tampas_vgroove_alturas.py
+  /usr/local/bin/blender -b --python-exit-code 1 --python /Users/luizcarlospereira/programas/blender/gaiola_v2/base_original_dividida/scripts/gerar_tampas_vgroove_alturas.py
 """
 
 import json
@@ -19,26 +20,41 @@ if DIRETORIO_SCRIPTS not in sys.path:
 
 import gerar_tampa_vgroove as vg
 
-VERSAO_BASE = "02_reforcada_mais_grossa_4_partes"
 PERCENTUAIS = [10, 20, 30, 40]
-
-PASTA_DESTINO_STL = os.path.join(vg.PASTA_STL, VERSAO_BASE, "vgroove_alturas")
 CAMINHO_RELATORIO = os.path.join(vg.DIRETORIO_SAIDA, "relatorio_tampas_vgroove_alturas.json")
 
+VERSOES_ALTURAS = [
+    {
+        "pasta": "01_original_mesma_espessura_4_partes",
+        "prefixo": "tampa_vgroove_original",
+        "espessura_mm": vg.ESPESSURA_ORIGINAL_MM,
+        "reforcar": False,
+    },
+    {
+        "pasta": "02_reforcada_mais_grossa_4_partes",
+        "prefixo": "tampa_vgroove_reforcada",
+        "espessura_mm": vg.ESPESSURA_REFORCADA_MM,
+        "reforcar": True,
+    },
+]
 
-def gerar_variacao_percentual(percentual):
-    """Gera uma variação da tampa reforçada (8,20 mm) com dobradiça = percentual%."""
-    esp_dobradica = round(vg.ESPESSURA_REFORCADA_MM * (percentual / 100.0), 2)
+
+def gerar_variacao_percentual(cfg_versao, percentual):
+    """Gera uma variação da tampa (fina ou reforçada) com dobradiça = percentual%."""
+    esp_base = cfg_versao["espessura_mm"]
+    esp_dobradica = round(esp_base * (percentual / 100.0), 2)
     texto_esp = f"{esp_dobradica:.2f}".replace(".", "_")
-    nome_arquivo = f"tampa_vgroove_reforcada_{percentual}pct_{texto_esp}mm.stl"
-    caminho_stl = os.path.join(PASTA_DESTINO_STL, nome_arquivo)
+    nome_arquivo = f"{cfg_versao['prefixo']}_{percentual}pct_{texto_esp}mm.stl"
+    pasta_destino = os.path.join(vg.PASTA_STL, cfg_versao["pasta"], "vgroove_alturas")
+    os.makedirs(pasta_destino, exist_ok=True)
+    caminho_stl = os.path.join(pasta_destino, nome_arquivo)
 
-    print(f"\n=== Gerando {percentual}% -> dobradiça {esp_dobradica:.2f} mm ===")
+    print(f"\n=== Gerando {cfg_versao['prefixo']} {percentual}% -> dobradiça {esp_dobradica:.2f} mm ===")
     vg.configurar_cena_mm()
     tampa = vg.construir_tampa_plana_vgroove(
         esp_dobradica_mm=esp_dobradica,
-        reforcar_para_8_2mm=True,
-        nome_objeto=f"Tampa_VGroove_{percentual}pct",
+        reforcar_para_8_2mm=cfg_versao["reforcar"],
+        nome_objeto=f"{cfg_versao['prefixo']}_{percentual}pct",
     )
 
     mat = vg.criar_material_pbr("Material_Tampa_VGroove", (0.16, 0.19, 0.23, 1.0))
@@ -53,10 +69,12 @@ def gerar_variacao_percentual(percentual):
         f"vol={info_malha['volume_cm3']} cm³ | dims={info_malha['dimensoes_mm']} mm | degraus={irreg}"
     )
     if not info_malha["estanque"] or irreg:
-        raise RuntimeError(f"Falha na variação {percentual}%: malha={info_malha}, degraus={irreg}")
+        raise RuntimeError(f"Falha na variação {cfg_versao['prefixo']} {percentual}%: malha={info_malha}, degraus={irreg}")
 
     info_stl = vg.exportar_stl_mm(tampa, caminho_stl)
     return {
+        "versao": cfg_versao["pasta"],
+        "espessura_tampa_mm": esp_base,
         "percentual": percentual,
         "espessura_dobradica_mm": esp_dobradica,
         "angulo_v_esquerdo_graus": vg.ANGULO_ESQ_GRAUS,
@@ -121,29 +139,34 @@ def renderizar_inspecao_stl(caminho_stl, nome_png, pos_cam, alvo, lente=50.0):
 
 
 def main():
-    os.makedirs(PASTA_DESTINO_STL, exist_ok=True)
     os.makedirs(vg.PASTA_RENDERS, exist_ok=True)
-    resultados = [gerar_variacao_percentual(p) for p in PERCENTUAIS]
+    resultados_por_versao = {}
+    for cfg in VERSOES_ALTURAS:
+        resultados_por_versao[cfg["pasta"]] = [gerar_variacao_percentual(cfg, p) for p in PERCENTUAIS]
+
     with open(CAMINHO_RELATORIO, "w", encoding="utf-8") as arq:
         json.dump(
-            {
-                "versao_base": VERSAO_BASE,
-                "espessura_central_mm": vg.ESPESSURA_REFORCADA_MM,
-                "variacoes": resultados,
-            },
+            {"variacoes_por_versao": resultados_por_versao},
             arq,
             indent=2,
             ensure_ascii=False,
         )
     print(f"\n[OK] Relatório salvo em: {CAMINHO_RELATORIO}")
 
-    # Renderiza as 4 vistas obrigatórias usando o STL de 20% (1,64 mm)
-    stl_20 = os.path.join(PASTA_DESTINO_STL, "tampa_vgroove_reforcada_20pct_1_64mm.stl")
-    renderizar_inspecao_stl(stl_20, "13_tampa_vgroove_reforcada_elevacao_xz.png", (0.0, -180.0, 6.0), (0.0, 52.0, 5.0), lente=52.0)
-    renderizar_inspecao_stl(stl_20, "14_tampa_vgroove_reforcada_fundo.png", (20.0, -50.0, -170.0), (0.0, 52.0, 4.0), lente=42.0)
-    renderizar_inspecao_stl(stl_20, "15_tampa_vgroove_closeup_esquerdo.png", (-40.0, -45.0, 48.0), (-40.0, 42.0, 4.0), lente=65.0)
-    renderizar_inspecao_stl(stl_20, "16_tampa_vgroove_closeup_direito.png", (37.6, -35.0, 48.0), (37.6, 54.0, 4.0), lente=65.0)
-    print("[CONCLUÍDO] Tampas V-groove corrigidas e 4 renders gerados com sucesso!")
+    # Renderiza as 6 vistas obrigatórias (5 da versão reforçada 20% + fundo da versão original fina 20%)
+    stl_20_ref = os.path.join(
+        vg.PASTA_STL, "02_reforcada_mais_grossa_4_partes", "vgroove_alturas", "tampa_vgroove_reforcada_20pct_1_64mm.stl"
+    )
+    stl_20_orig = os.path.join(
+        vg.PASTA_STL, "01_original_mesma_espessura_4_partes", "vgroove_alturas", "tampa_vgroove_original_20pct_1_20mm.stl"
+    )
+    renderizar_inspecao_stl(stl_20_ref, "13_tampa_vgroove_reforcada_elevacao_xz.png", (0.0, -180.0, 6.0), (0.0, 52.0, 5.0), lente=52.0)
+    renderizar_inspecao_stl(stl_20_ref, "14_tampa_vgroove_reforcada_fundo.png", (20.0, -50.0, -170.0), (0.0, 52.0, 4.0), lente=42.0)
+    renderizar_inspecao_stl(stl_20_ref, "15_tampa_vgroove_closeup_esquerdo.png", (-40.0, -45.0, 48.0), (-40.0, 42.0, 4.0), lente=65.0)
+    renderizar_inspecao_stl(stl_20_ref, "16_tampa_vgroove_closeup_direito.png", (37.6, -35.0, 48.0), (37.6, 54.0, 4.0), lente=65.0)
+    renderizar_inspecao_stl(stl_20_ref, "17_tampa_vgroove_topo_geral_15_roscas_m5.png", (10.0, -35.0, 175.0), (0.0, 50.0, 4.0), lente=42.0)
+    renderizar_inspecao_stl(stl_20_orig, "18_tampa_vgroove_original_fina_fundo.png", (20.0, -50.0, -170.0), (0.0, 52.0, 3.0), lente=42.0)
+    print("[CONCLUÍDO] Tampas V-groove (fina 6,0 mm e grossa 8,2 mm) e 6 renders gerados com sucesso!")
 
 
 if __name__ == "__main__":

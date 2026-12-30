@@ -1,10 +1,13 @@
-"""Gera tampas superiores planificadas com V-groove limpo e base 100% reta na mesa.
+"""Gera tampas superiores planificadas com V-groove limpo, base 100% sem chanfro e 15 roscas M5.
 
 Parte SEMPRE da malha uniforme `01_original_mesma_espessura_4_partes/tampa_superior.stl`
 (6,00 mm de espessura uniforme, sem rampa/degrau), corta pelos planos bissetores exatos
 dos dois vincos (zero sobreposição), planifica as duas abas em Z = 0, preenche os vincos
-com pontes limpas, aplica reforço uniforme opcional (8,20 mm sem deformar o cold shoe) e
-corta os dois sulcos em V com os ângulos exatos medidos (20,9° esquerdo e 21,7° direito).
+e o alojamento do cold shoe com material sólido, remove todos os chanfros da face inferior
+(Z = 0 em 90° para evitar warp no PETG mantendo o chanfro superior), aplica reforço
+uniforme opcional (8,20 mm), abre 15 furos com rosca helicoidal ISO M5x0,8 modelada
+(4 na aba esquerda, 5 no centro incluindo o furo central frontal e 6 simétricos 3+3 na
+aba direita) e corta os dois sulcos em V com os ângulos exatos (20,9° e 21,7°).
 
 Execução:
   /usr/local/bin/blender -b --python /Users/luizcarlospereira/programas/blender/gaiola_v2/base_original_dividida/scripts/gerar_tampa_vgroove.py
@@ -17,6 +20,7 @@ import struct
 import bmesh
 import bpy
 from mathutils import Matrix, Vector
+from mathutils.bvhtree import BVHTree
 
 DIRETORIO_SCRIPTS = os.path.dirname(os.path.abspath(__file__))
 DIRETORIO_SAIDA = os.path.dirname(DIRETORIO_SCRIPTS)
@@ -29,13 +33,69 @@ STL_ORIGEM_UNIFORME = os.path.join(
     PASTA_STL, "01_original_mesma_espessura_4_partes", "tampa_superior.stl"
 )
 
-# Parâmetros exatos dos vincos medidos em ORIG_01
+# Parâmetros exatos dos vincos e chanfro inferior medidos em ORIG_01
 ANGULO_ESQ_GRAUS = 20.9
 ANGULO_DIR_GRAUS = 21.7
 X_DOBRA_ESQ = -40.00
 X_DOBRA_DIR = 37.60
 ESPESSURA_ORIGINAL_MM = 6.00
 ESPESSURA_REFORCADA_MM = 8.20
+ALTURA_CORTE_CHANFRO_BASE_MM = 0.85
+
+# Especificação da rosca interna helicoidal ISO M5x0,8 (idêntica à do CAGE+v2.stl original)
+PASSO_ROSCA_M5_MM = 0.80
+RAIO_MENOR_ROSCA_M5_MM = 2.115   # Ø4,23 mm (crista interna da rosca)
+RAIO_MAIOR_ROSCA_M5_MM = 2.560   # Ø5,12 mm (raiz externa da rosca)
+SEGMENTOS_ROSCA_M5 = 24
+PERFIL_ROSCA_M5 = (
+    (0.00, RAIO_MAIOR_ROSCA_M5_MM),
+    (0.08, RAIO_MAIOR_ROSCA_M5_MM),
+    (0.40, RAIO_MENOR_ROSCA_M5_MM),
+    (0.68, RAIO_MENOR_ROSCA_M5_MM),
+)
+
+# Todos os 14 furos originais a tampar antes de reabrir as 15 roscas M5 contínuas
+FUROS_ORIGINAIS_TAMPAR = [
+    # 4 furos originais da aba esquerda
+    (-62.48, 35.48, 6.2),
+    (-62.48, 44.48, 6.2),
+    (-47.48, 35.48, 6.2),
+    (-47.48, 44.48, 6.2),
+    # 5 furos originais do centro (4 M5 + 1 furo 1/4"-20 central frontal)
+    (0.65, 63.75, 6.2),
+    (0.65, 74.25, 6.2),
+    (11.65, 69.25, 7.8),
+    (22.65, 63.75, 6.2),
+    (22.65, 74.25, 6.2),
+    # 5 furos originais da aba direita (serão substituídos por 6 simétricos 3+3)
+    (44.28, 45.26, 6.2),
+    (44.28, 54.26, 6.2),
+    (54.28, 54.08, 8.0),
+    (64.28, 45.26, 6.2),
+    (64.28, 54.26, 6.2),
+]
+
+# Posições finais dos 15 furos com rosca helicoidal M5 (4 esquerda + 5 centro + 6 direita 3+3)
+FUROS_FINAIS_ROSCA_M5 = [
+    # Aba esquerda (4 furos M5)
+    (-62.48, 35.48),
+    (-62.48, 44.48),
+    (-47.48, 35.48),
+    (-47.48, 44.48),
+    # Ponte central (5 furos M5 — incluindo o furo central frontal)
+    (0.65, 63.75),
+    (0.65, 74.25),
+    (11.65, 69.00),
+    (22.65, 63.75),
+    (22.65, 74.25),
+    # Aba direita preenchida sem cold shoe: 6 furos M5 simétricos (3 à esquerda + 3 à direita, sem furo do meio)
+    (45.00, 31.00),
+    (45.00, 43.00),
+    (45.00, 55.00),
+    (63.00, 31.00),
+    (63.00, 43.00),
+    (63.00, 55.00),
+]
 
 
 def configurar_cena_mm():
@@ -112,15 +172,20 @@ def validar_malha(objeto):
 
 
 def validar_planicidade_base(objeto):
-    """Verifica que toda a face de apoio na mesa (entre as pontas) está rente a Z=0 sem rampa."""
+    """Verifica por raycast vertical que toda a face de apoio na mesa está rente a Z=0 sem rampa."""
     bm = bmesh.new()
     bm.from_mesh(objeto.data)
+    bvh = BVHTree.FromBMesh(bm)
     faixas_irregulares = []
-    # Ignora a extremidade extrema do encaixe vertical (< -66 e > +66) e verifica de -64 a +64
+    # Amostra pontos sobre toda a projeção XY da peça (-64..+64) e verifica o primeiro impacto vindo de Z=-10
     for x in range(-64, 65, 4):
-        zs = [v.co.z for v in bm.verts if abs(v.co.x - x) <= 2.0]
-        if zs and min(zs) > 0.15:
-            faixas_irregulares.append((x, round(min(zs), 2)))
+        zs_hit = []
+        for y in range(26, 78, 4):
+            local, _normal, _idx, _dist = bvh.ray_cast(Vector((float(x), float(y), -10.0)), Vector((0.0, 0.0, 1.0)))
+            if local is not None:
+                zs_hit.append(local.z)
+        if zs_hit and min(zs_hit) > 0.15:
+            faixas_irregulares.append((x, round(min(zs_hit), 2)))
     bm.free()
     return faixas_irregulares
 
@@ -235,14 +300,6 @@ def rotacionar_em_torno_eixo_y(objeto, x_pivo, z_pivo, angulo_graus):
     objeto.data.update()
 
 
-# Furos de acessórios maiores que M5 (1/4"-20) medidos nos eixos exatos da tampa planificada para converter em M5
-FUROS_CONVERTER_M5 = [
-    (11.65, 69.25, 7.8),  # Centro da ponte frontal (era 1/4"-20: Ø5,11–6,35 mm)
-    (54.28, 54.08, 8.0),  # Centro da aba direita (era 1/4"-20: Ø5,11–6,35 mm)
-]
-DIAMETRO_FURO_M5 = 4.55
-
-
 def _criar_cilindro_z(nome, cx, cy, diametro, z_min, z_max, segmentos=36):
     """Cria cilindro vertical fechado paralelo ao eixo Z."""
     bm = bmesh.new()
@@ -265,6 +322,103 @@ def _criar_cilindro_z(nome, cx, cy, diametro, z_min, z_max, segmentos=36):
     return obj
 
 
+def _construir_bmesh_rosca_m5(z_min, z_max):
+    """Constrói um macho helicoidal ISO M5x0,8 (mão direita) fechado e 100% estanque em (0, 0)."""
+    bm = bmesh.new()
+    n_seg = SEGMENTOS_ROSCA_M5
+    n_perfil = len(PERFIL_ROSCA_M5)
+    z_inicio = z_min - 2.4
+    z_fim = z_max + 2.4
+    n_voltas = int(math.ceil((z_fim - z_inicio) / PASSO_ROSCA_M5_MM)) + 2
+    total_linhas = n_voltas * n_perfil
+
+    grade = []
+    for i in range(total_linhas):
+        volta = i // n_perfil
+        frac_s, raio = PERFIL_ROSCA_M5[i % n_perfil]
+        linha = []
+        for j in range(n_seg):
+            ang = 2.0 * math.pi * j / n_seg
+            z_v = z_inicio + (volta + frac_s + (j / float(n_seg))) * PASSO_ROSCA_M5_MM
+            linha.append(bm.verts.new((raio * math.cos(ang), raio * math.sin(ang), z_v)))
+        grade.append(linha)
+
+    for i in range(total_linhas - n_perfil - 1):
+        for j in range(n_seg - 1):
+            bm.faces.new((grade[i][j], grade[i][j + 1], grade[i + 1][j + 1], grade[i + 1][j]))
+        bm.faces.new(
+            (grade[i][n_seg - 1], grade[i + n_perfil][0], grade[i + n_perfil + 1][0], grade[i + 1][n_seg - 1])
+        )
+
+    # Aparar com planos horizontais exatos e tampar cada extremidade isoladamente (sólido estanque)
+    geom_inf = list(bm.verts) + list(bm.edges) + list(bm.faces)
+    res_inf = bmesh.ops.bisect_plane(
+        bm,
+        geom=geom_inf,
+        dist=1e-5,
+        plane_co=(0.0, 0.0, z_min),
+        plane_no=(0.0, 0.0, 1.0),
+        use_snap_center=False,
+        clear_outer=False,
+        clear_inner=True,
+    )
+    arestas_inf = [g for g in res_inf["geom_cut"] if isinstance(g, bmesh.types.BMEdge)]
+    if arestas_inf:
+        bmesh.ops.contextual_create(bm, geom=arestas_inf)
+
+    geom_sup = list(bm.verts) + list(bm.edges) + list(bm.faces)
+    res_sup = bmesh.ops.bisect_plane(
+        bm,
+        geom=geom_sup,
+        dist=1e-5,
+        plane_co=(0.0, 0.0, z_max),
+        plane_no=(0.0, 0.0, 1.0),
+        use_snap_center=False,
+        clear_outer=True,
+        clear_inner=False,
+    )
+    arestas_sup = [g for g in res_sup["geom_cut"] if isinstance(g, bmesh.types.BMEdge)]
+    if arestas_sup:
+        bmesh.ops.contextual_create(bm, geom=arestas_sup)
+
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-5)
+    tampas = [f for f in bm.faces if len(f.verts) > 4]
+    if tampas:
+        bmesh.ops.triangulate(bm, faces=tampas)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    return bm
+
+
+def _criar_conjunto_roscas_m5(nome, posicoes_xy, z_min, z_max):
+    """Cria objeto único contendo todos os machos helicoidais ISO M5x0,8 nas posições XY."""
+    bm_modelo = _construir_bmesh_rosca_m5(z_min, z_max)
+    malha_modelo = bpy.data.meshes.new(f"{nome}_Modelo_Temp")
+    bm_modelo.to_mesh(malha_modelo)
+    bm_modelo.free()
+
+    bm_total = bmesh.new()
+    for cx, cy in posicoes_xy:
+        bm_temp = bmesh.new()
+        bm_temp.from_mesh(malha_modelo)
+        bmesh.ops.translate(bm_temp, verts=bm_temp.verts, vec=Vector((cx, cy, 0.0)))
+        malha_temp = bpy.data.meshes.new(f"{nome}_Inst_Temp")
+        bm_temp.to_mesh(malha_temp)
+        bm_temp.free()
+        bm_total.from_mesh(malha_temp)
+        bpy.data.meshes.remove(malha_temp)
+
+    bpy.data.meshes.remove(malha_modelo)
+    bmesh.ops.recalc_face_normals(bm_total, faces=bm_total.faces)
+    malha = bpy.data.meshes.new(nome)
+    bm_total.to_mesh(malha)
+    bm_total.free()
+    obj = bpy.data.objects.new(nome, malha)
+    bpy.context.scene.collection.objects.link(obj)
+    if contar_nao_manifold(obj) > 0:
+        raise RuntimeError(f"Ferramenta de roscas M5 não-manifold ({contar_nao_manifold(obj)} arestas)")
+    return obj
+
+
 def _alinhar_face_inferior_zero(objeto, x_min, x_max):
     """Translada o trecho em Z para que sua face plana inferior encoste exatamente em Z = 0."""
     bm = bmesh.new()
@@ -281,7 +435,7 @@ def _alinhar_face_inferior_zero(objeto, x_min, x_max):
 
 
 def construir_tampa_plana_vgroove(esp_dobradica_mm, reforcar_para_8_2mm=True, nome_objeto="Tampa_Plana_VGroove"):
-    """Constrói tampa plana com V-groove limpo, zero fragmentos e base reta em Z=0."""
+    """Constrói tampa plana com base 90° sem chanfro, sem cold shoe, 15 roscas M5 e V-groove limpo."""
     bpy.ops.wm.stl_import(filepath=STL_ORIGEM_UNIFORME)
     orig = bpy.context.active_object
     orig.name = "Tampa_Orig_Uniforme_Temp"
@@ -327,42 +481,75 @@ def construir_tampa_plana_vgroove(esp_dobradica_mm, reforcar_para_8_2mm=True, no
 
     remover_objeto(orig)
 
-    # 4. Pontes sólidas limpas preenchendo os dois vincos de ponta a ponta (zero fresta!)
-    ponte_esq = criar_caixa("Ponte_Vinco_Esq", X_DOBRA_ESQ - 3.0, X_DOBRA_ESQ + 3.0, 30.3, 52.1, 0.0, ESPESSURA_ORIGINAL_MM)
-    ponte_dir = criar_caixa("Ponte_Vinco_Dir", X_DOBRA_DIR - 3.0, X_DOBRA_DIR + 3.0, 24.2, 64.6, 0.0, ESPESSURA_ORIGINAL_MM)
+    # 4. Pontes sólidas limpas nos dois vincos + preenchimento sólido do alojamento do Cold Shoe
+    ponte_esq = criar_caixa("Ponte_Vinco_Esq", X_DOBRA_ESQ - 2.8, X_DOBRA_ESQ + 2.8, 29.55, 52.10, -0.2, ESPESSURA_ORIGINAL_MM)
+    ponte_dir = criar_caixa("Ponte_Vinco_Dir", X_DOBRA_DIR - 2.2, X_DOBRA_DIR + 2.4, 24.02, 62.60, -0.2, ESPESSURA_ORIGINAL_MM)
+    preenchimento_cold_shoe = criar_caixa("Preenchimento_Cold_Shoe", 39.50, 67.50, 24.02, 43.80, -0.2, 5.00)
 
     aplicar_booleano(centro, aba_esq, "UNION")
     aplicar_booleano(centro, aba_dir, "UNION")
     aplicar_booleano(centro, ponte_esq, "UNION")
     aplicar_booleano(centro, ponte_dir, "UNION")
+    aplicar_booleano(centro, preenchimento_cold_shoe, "UNION")
 
-    # 5. Reforço uniforme opcional (6,00 -> 8,20 mm) SEM criar rampa embaixo, SEM alterar o cold shoe
-    # e SEM alongar os furos M3 das pontas laterais (na ponta direita X > 69 os furos M3 começam em Z = 3,73 mm)
-    z_topo_atual = ESPESSURA_ORIGINAL_MM
-    if reforcar_para_8_2mm:
-        delta_esp = ESPESSURA_REFORCADA_MM - ESPESSURA_ORIGINAL_MM  # +2.20 mm
-        bm = bmesh.new()
-        bm.from_mesh(centro.data)
-        for v in bm.verts:
-            limiar_z = 2.8 if v.co.x > 69.0 else 4.8
-            if v.co.z >= limiar_z:
-                v.co.z += delta_esp
-        bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-        bm.to_mesh(centro.data)
-        bm.free()
-        centro.data.update()
-        z_topo_atual = ESPESSURA_REFORCADA_MM
+    # 5. Tampa os 14 furos originais em lote único antes de remover o chanfro da base e reforçar
+    bm_tampoes = bmesh.new()
+    altura_tampao = ESPESSURA_ORIGINAL_MM + 0.2
+    for fx, fy, diam_tampao in FUROS_ORIGINAIS_TAMPAR:
+        bm_cil = bmesh.new()
+        bmesh.ops.create_cone(
+            bm_cil,
+            cap_ends=True,
+            cap_tris=False,
+            segments=32,
+            radius1=diam_tampao / 2.0,
+            radius2=diam_tampao / 2.0,
+            depth=altura_tampao,
+        )
+        bmesh.ops.translate(bm_cil, verts=bm_cil.verts, vec=Vector((fx, fy, (ESPESSURA_ORIGINAL_MM - 0.2) / 2.0)))
+        malha_cil = bpy.data.meshes.new("Tampao_Temp")
+        bm_cil.to_mesh(malha_cil)
+        bm_cil.free()
+        bm_tampoes.from_mesh(malha_cil)
+        bpy.data.meshes.remove(malha_cil)
+    bmesh.ops.recalc_face_normals(bm_tampoes, faces=bm_tampoes.faces)
+    malha_tampoes = bpy.data.meshes.new("Tampoes_Furos_Originais")
+    bm_tampoes.to_mesh(malha_tampoes)
+    bm_tampoes.free()
+    obj_tampoes = bpy.data.objects.new("Tampoes_Furos_Originais", malha_tampoes)
+    bpy.context.scene.collection.objects.link(obj_tampoes)
+    aplicar_booleano(centro, obj_tampoes, "UNION")
 
-    # 6. Converte os 2 furos maiores (1/4"-20) para o mesmo padrão M5 (Ø4,55 mm) dos demais 12 furos
-    for idx, (fx, fy, diam_tampao) in enumerate(FUROS_CONVERTER_M5):
-        tampao = _criar_cilindro_z(f"Tampao_Furo_{idx}", fx, fy, diam_tampao, 0.0, z_topo_atual)
-        aplicar_booleano(centro, tampao, "UNION")
-        furo_m5 = _criar_cilindro_z(f"Furo_M5_Conv_{idx}", fx, fy, DIAMETRO_FURO_M5, -1.5, z_topo_atual + 1.5)
-        aplicar_booleano(centro, furo_m5, "DIFFERENCE")
+    # 6. Remove 100% dos chanfros que tocam a mesa (Z < 0,85 mm) -> todas as quinas da base ficam em 90° vivos
+    corte_chanfro = criar_caixa(
+        "Corte_Remove_Chanfro_Base", -150.0, 150.0, -150.0, 150.0, -20.0, ALTURA_CORTE_CHANFRO_BASE_MM
+    )
+    aplicar_booleano(centro, corte_chanfro, "DIFFERENCE")
 
-    # 7. Garante base inferior 100% plana em Z = 0.00 (remove qualquer micro-saliência < 0)
+    # Abaixa a peça para apoiar exatamente em Z = 0,00 mm e restaura a altura exata (6,00 ou 8,20 mm)
+    # mantendo o chanfro superior e os 4 furos M3 das pontas sem nenhuma distorção
+    z_topo_alvo = ESPESSURA_REFORCADA_MM if reforcar_para_8_2mm else ESPESSURA_ORIGINAL_MM
+    delta_restauracao_z = ALTURA_CORTE_CHANFRO_BASE_MM + (z_topo_alvo - ESPESSURA_ORIGINAL_MM)
+    bm = bmesh.new()
+    bm.from_mesh(centro.data)
+    bmesh.ops.translate(bm, verts=bm.verts, vec=Vector((0.0, 0.0, -ALTURA_CORTE_CHANFRO_BASE_MM)))
+    for v in bm.verts:
+        if v.co.z >= 2.20:
+            v.co.z += delta_restauracao_z
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bm.to_mesh(centro.data)
+    bm.free()
+    centro.data.update()
+
+    # Garante base inferior absolutamente nivelada em Z = 0,00 mm
     corte_piso = criar_caixa("Corte_Nivelamento_Mesa", -150.0, 150.0, -150.0, 150.0, -20.0, 0.0)
     aplicar_booleano(centro, corte_piso, "DIFFERENCE")
+
+    # 7. Abre todos os 15 furos com rosca helicoidal ISO M5x0,8 contínua de Z=0 até o topo
+    roscas_m5 = _criar_conjunto_roscas_m5(
+        "Conjunto_15_Roscas_M5", FUROS_FINAIS_ROSCA_M5, -1.2, z_topo_alvo + 1.2
+    )
+    aplicar_booleano(centro, roscas_m5, "DIFFERENCE")
 
     # 8. Corta os dois V-grooves limpos na altura exata da dobradiça
     v_esq = criar_prisma_v_groove("Corte_V_Esq", X_DOBRA_ESQ, esp_dobradica_mm, ANGULO_ESQ_GRAUS, 25.0)

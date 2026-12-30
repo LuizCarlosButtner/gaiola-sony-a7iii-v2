@@ -14,8 +14,8 @@
         "arestas_nao_manifold": 0,
         "arestas_abertas": 0,
         "vertices_soltos": 0,
-        "triangulos": 59618,
-        "volume_cm3": 22.97,
+        "triangulos": 34492,
+        "volume_cm3": 24.26,
         "dimensoes_mm": [
           149.92,
           55.96,
@@ -23,13 +23,13 @@
         ]
       },
       "stl": {
-        "triangulos": 59618,
+        "triangulos": 34492,
         "dimensoes_mm": [
           149.92,
           55.96,
           9.68
         ],
-        "tamanho_kb": 2911.1
+        "tamanho_kb": 1684.3
       }
     },
     {
@@ -46,8 +46,8 @@
         "arestas_nao_manifold": 0,
         "arestas_abertas": 0,
         "vertices_soltos": 0,
-        "triangulos": 59624,
-        "volume_cm3": 31.46,
+        "triangulos": 42614,
+        "volume_cm3": 32.84,
         "dimensoes_mm": [
           149.92,
           55.96,
@@ -55,13 +55,13 @@
         ]
       },
       "stl": {
-        "triangulos": 59624,
+        "triangulos": 42614,
         "dimensoes_mm": [
           149.92,
           55.96,
           11.88
         ],
-        "tamanho_kb": 2911.4
+        "tamanho_kb": 2080.8
       }
     }
   ]
